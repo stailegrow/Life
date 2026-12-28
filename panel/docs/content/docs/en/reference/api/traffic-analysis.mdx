@@ -1,0 +1,151 @@
+---
+title: Traffic analysis
+description: Who connected where. The panel reads the Xray access log every few
+  seconds into a week-long store beside its database; connections arrive only
+  while the access log is enabled in the Xray template. Times are unix seconds.
+  All endpoints under /panel/api/traffic.
+full: true
+_openapi:
+  preload:
+    - ./public/openapi.json
+  toc:
+    - depth: 2
+      title: Whether the access log feeding the store is enabled, how many connections
+        are stored, the oldest and newest timestamps, the store size and the
+        size and age of the local RKN registry copy (refreshed every 3h from
+        blockedin.org on a panel with nodes).
+      url: '#whether-the-access-log-feeding-the-store-is-enabled-how-many-connections-are-stored-the-oldest-and-newest-timestamps-the-store-size-and-the-size-and-age-of-the-local-rkn-registry-copy-refreshed-every-3h-from-blockedinorg-on-a-panel-with-nodes'
+    - depth: 2
+      title: 'Dashboard aggregates for a filter: totals, top sites, top clients,
+        flagged sites and a zero-filled timeline. Ranges longer than 14 hours
+        are counted per whole hour.'
+      url: '#dashboard-aggregates-for-a-filter-totals-top-sites-top-clients-flagged-sites-and-a-zero-filled-timeline-ranges-longer-than-14-hours-are-counted-per-whole-hour'
+    - depth: 2
+      title: One page of individual connections matching the filter, newest first.
+        pageSize is capped at 1000.
+      url: '#one-page-of-individual-connections-matching-the-filter-newest-first-pagesize-is-capped-at-1000'
+    - depth: 2
+      title: "One page of server stays, latest first: a client counts as on a server
+        while it appears in that server's online list, sampled every 30s; a gap
+        over 90s ends the stay. Host and forbidden filters do not apply."
+      url: '#one-page-of-server-stays-latest-first-a-client-counts-as-on-a-server-while-it-appears-in-that-servers-online-list-sampled-every-30s-a-gap-over-90s-ends-the-stay-host-and-forbidden-filters-do-not-apply'
+    - depth: 2
+      title: Time each client spent on each server within the range, longest first (up
+        to 500 rows).
+      url: '#time-each-client-spent-on-each-server-within-the-range-longest-first-up-to-500-rows'
+    - depth: 2
+      title: "Servers-and-sessions dashboard for a filter: online-now and totals,
+        per-server figures, clients online per server over time (Online follows
+        the Servers order) and each client's stays as history lanes (top 40 by
+        time). Host and forbidden filters do not apply."
+      url: '#servers-and-sessions-dashboard-for-a-filter-online-now-and-totals-per-server-figures-clients-online-per-server-over-time-online-follows-the-servers-order-and-each-clients-stays-as-history-lanes-top-40-by-time-host-and-forbidden-filters-do-not-apply'
+    - depth: 2
+      title: 'Where clients connect from: providers (by ASN) and client addresses with
+        country and city, from the local DB-IP Lite databases (CC BY 4.0).
+        Covers the detailed log window, since only it keeps addresses.'
+      url: '#where-clients-connect-from-providers-by-asn-and-client-addresses-with-country-and-city-from-the-local-db-ip-lite-databases-cc-by-40-covers-the-detailed-log-window-since-only-it-keeps-addresses'
+    - depth: 2
+      title: 'Reachability of each server port from Russia, from the hourly
+        check-host.net and globalping.io probes: latest status (ok, partial,
+        blocked, down), share of Russian probes that connected per interval,
+        status stretches newest first and the vantage points that failed most.
+        Only the time range and server filters apply.'
+      url: '#reachability-of-each-server-port-from-russia-from-the-hourly-check-hostnet-and-globalpingio-probes-latest-status-ok-partial-blocked-down-share-of-russian-probes-that-connected-per-interval-status-stretches-newest-first-and-the-vantage-points-that-failed-most-only-the-time-range-and-server-filters-apply'
+    - depth: 2
+      title: Stream every connection matching the filter as a UTF-8 CSV attachment,
+        oldest first. Cells that a spreadsheet would run as a formula are
+        prefixed with an apostrophe.
+      url: '#stream-every-connection-matching-the-filter-as-a-utf-8-csv-attachment-oldest-first-cells-that-a-spreadsheet-would-run-as-a-formula-are-prefixed-with-an-apostrophe'
+    - depth: 2
+      title: Every node whose connections the store holds, by name. Connections
+        through this panel itself use the server key "local".
+      url: '#every-node-whose-connections-the-store-holds-by-name-connections-through-this-panel-itself-use-the-server-key-local'
+    - depth: 2
+      title: A node's own connections after a row id, oldest first, for the master's
+        collector. Rows the node pulled from its own nodes are left out. A
+        changed epoch means the node's store was recreated and the reader should
+        start over from 0. Allowed for node-sync tokens.
+      url: '#a-nodes-own-connections-after-a-row-id-oldest-first-for-the-masters-collector-rows-the-node-pulled-from-its-own-nodes-are-left-out-a-changed-epoch-means-the-nodes-store-was-recreated-and-the-reader-should-start-over-from-0-allowed-for-node-sync-tokens'
+    - depth: 2
+      title: Every client email present in the store, sorted, for the filter picker.
+      url: '#every-client-email-present-in-the-store-sorted-for-the-filter-picker'
+    - depth: 2
+      title: The sites flagged as forbidden. Flagging only marks connections; it
+        blocks nothing.
+      url: '#the-sites-flagged-as-forbidden-flagging-only-marks-connections-it-blocks-nothing'
+    - depth: 2
+      title: Replace the forbidden-site list and re-mark every stored connection. A
+        site matches itself and its subdomains; URLs and "*." prefixes are
+        reduced to the bare domain. Returns the saved list.
+      url: '#replace-the-forbidden-site-list-and-re-mark-every-stored-connection-a-site-matches-itself-and-its-subdomains-urls-and--prefixes-are-reduced-to-the-bare-domain-returns-the-saved-list'
+  structuredData:
+    headings:
+      - content: Whether the access log feeding the store is enabled, how many
+          connections are stored, the oldest and newest timestamps, the store
+          size and the size and age of the local RKN registry copy (refreshed
+          every 3h from blockedin.org on a panel with nodes).
+        id: whether-the-access-log-feeding-the-store-is-enabled-how-many-connections-are-stored-the-oldest-and-newest-timestamps-the-store-size-and-the-size-and-age-of-the-local-rkn-registry-copy-refreshed-every-3h-from-blockedinorg-on-a-panel-with-nodes
+      - content: 'Dashboard aggregates for a filter: totals, top sites, top clients,
+          flagged sites and a zero-filled timeline. Ranges longer than 14 hours
+          are counted per whole hour.'
+        id: dashboard-aggregates-for-a-filter-totals-top-sites-top-clients-flagged-sites-and-a-zero-filled-timeline-ranges-longer-than-14-hours-are-counted-per-whole-hour
+      - content: One page of individual connections matching the filter, newest first.
+          pageSize is capped at 1000.
+        id: one-page-of-individual-connections-matching-the-filter-newest-first-pagesize-is-capped-at-1000
+      - content: "One page of server stays, latest first: a client counts as on a server
+          while it appears in that server's online list, sampled every 30s; a
+          gap over 90s ends the stay. Host and forbidden filters do not apply."
+        id: one-page-of-server-stays-latest-first-a-client-counts-as-on-a-server-while-it-appears-in-that-servers-online-list-sampled-every-30s-a-gap-over-90s-ends-the-stay-host-and-forbidden-filters-do-not-apply
+      - content: Time each client spent on each server within the range, longest first
+          (up to 500 rows).
+        id: time-each-client-spent-on-each-server-within-the-range-longest-first-up-to-500-rows
+      - content: "Servers-and-sessions dashboard for a filter: online-now and totals,
+          per-server figures, clients online per server over time (Online
+          follows the Servers order) and each client's stays as history lanes
+          (top 40 by time). Host and forbidden filters do not apply."
+        id: servers-and-sessions-dashboard-for-a-filter-online-now-and-totals-per-server-figures-clients-online-per-server-over-time-online-follows-the-servers-order-and-each-clients-stays-as-history-lanes-top-40-by-time-host-and-forbidden-filters-do-not-apply
+      - content: 'Where clients connect from: providers (by ASN) and client addresses
+          with country and city, from the local DB-IP Lite databases (CC BY
+          4.0). Covers the detailed log window, since only it keeps addresses.'
+        id: where-clients-connect-from-providers-by-asn-and-client-addresses-with-country-and-city-from-the-local-db-ip-lite-databases-cc-by-40-covers-the-detailed-log-window-since-only-it-keeps-addresses
+      - content: 'Reachability of each server port from Russia, from the hourly
+          check-host.net and globalping.io probes: latest status (ok, partial,
+          blocked, down), share of Russian probes that connected per interval,
+          status stretches newest first and the vantage points that failed most.
+          Only the time range and server filters apply.'
+        id: reachability-of-each-server-port-from-russia-from-the-hourly-check-hostnet-and-globalpingio-probes-latest-status-ok-partial-blocked-down-share-of-russian-probes-that-connected-per-interval-status-stretches-newest-first-and-the-vantage-points-that-failed-most-only-the-time-range-and-server-filters-apply
+      - content: Stream every connection matching the filter as a UTF-8 CSV attachment,
+          oldest first. Cells that a spreadsheet would run as a formula are
+          prefixed with an apostrophe.
+        id: stream-every-connection-matching-the-filter-as-a-utf-8-csv-attachment-oldest-first-cells-that-a-spreadsheet-would-run-as-a-formula-are-prefixed-with-an-apostrophe
+      - content: Every node whose connections the store holds, by name. Connections
+          through this panel itself use the server key "local".
+        id: every-node-whose-connections-the-store-holds-by-name-connections-through-this-panel-itself-use-the-server-key-local
+      - content: A node's own connections after a row id, oldest first, for the master's
+          collector. Rows the node pulled from its own nodes are left out. A
+          changed epoch means the node's store was recreated and the reader
+          should start over from 0. Allowed for node-sync tokens.
+        id: a-nodes-own-connections-after-a-row-id-oldest-first-for-the-masters-collector-rows-the-node-pulled-from-its-own-nodes-are-left-out-a-changed-epoch-means-the-nodes-store-was-recreated-and-the-reader-should-start-over-from-0-allowed-for-node-sync-tokens
+      - content: Every client email present in the store, sorted, for the filter picker.
+        id: every-client-email-present-in-the-store-sorted-for-the-filter-picker
+      - content: The sites flagged as forbidden. Flagging only marks connections; it
+          blocks nothing.
+        id: the-sites-flagged-as-forbidden-flagging-only-marks-connections-it-blocks-nothing
+      - content: Replace the forbidden-site list and re-mark every stored connection. A
+          site matches itself and its subdomains; URLs and "*." prefixes are
+          reduced to the bare domain. Returns the saved list.
+        id: replace-the-forbidden-site-list-and-re-mark-every-stored-connection-a-site-matches-itself-and-its-subdomains-urls-and--prefixes-are-reduced-to-the-bare-domain-returns-the-saved-list
+    contents: []
+---
+
+{/* This file was generated by Fumadocs. Do not edit this file directly. Any changes should be made by running the generation command again. */}
+
+export default function Layout(props) {
+  const { OpenAPIPage } = props.components ?? {};
+  return (
+    <>
+      {props.children}
+      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/panel/api/traffic/status","method":"get"},{"path":"/panel/api/traffic/summary","method":"post"},{"path":"/panel/api/traffic/connections","method":"post"},{"path":"/panel/api/traffic/sessions","method":"post"},{"path":"/panel/api/traffic/presence","method":"post"},{"path":"/panel/api/traffic/presence-stats","method":"post"},{"path":"/panel/api/traffic/sources","method":"post"},{"path":"/panel/api/traffic/reach","method":"post"},{"path":"/panel/api/traffic/export","method":"get"},{"path":"/panel/api/traffic/servers","method":"get"},{"path":"/panel/api/traffic/pull","method":"get"},{"path":"/panel/api/traffic/clients","method":"get"},{"path":"/panel/api/traffic/blocklist","method":"get"},{"path":"/panel/api/traffic/blocklist","method":"post"}]} showTitle />
+    </>
+  );
+}

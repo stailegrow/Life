@@ -1,0 +1,9 @@
+{
+  "description": "Released-version bridge source is now integrated into each immutable 3.4.0 component snapshot; full per-file SHA-256 and exclusions are recorded in source-snapshots.json. This document does not assert release availability.",
+  "componentSourceCommits": {
+    "mac": "5638e140f2622ab7aef29efd83151939347f4140",
+    "windows": "5ce803286a1654755f0ac86f1dcc1834e275230d",
+    "android": "38397fb1d72bec0e575f5cb7c8b2d13cdb1c22d1",
+    "tv": "b50131e10b77135dfc9310624e02125c1b8601fb"
+  }
+}

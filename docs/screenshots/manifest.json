@@ -1,0 +1,146 @@
+[
+  {
+    "file": "android-home-3.3.2.png",
+    "sha256": "4259b28a8d638740c62724f831fa10b4ea0995d7d66ccef583b23c25ab3dca6a",
+    "size": 2117935,
+    "dimensions": [
+      1073,
+      2365
+    ],
+    "removed_metadata": [],
+    "pixel_stream_unchanged": true
+  },
+  {
+    "file": "android-settings-3.3.2.png",
+    "sha256": "a0ce609f4df6e0edceb73a16e95bd5bd5ed558942bc45ba531c46739d79a0056",
+    "size": 1913163,
+    "dimensions": [
+      1073,
+      2365
+    ],
+    "removed_metadata": [],
+    "pixel_stream_unchanged": true
+  },
+  {
+    "file": "android-tv-preview-3.3.2-tv.1.png",
+    "sha256": "43bd2cce7b12f00369074014bcc87cda413c5d0291b335ded7521fbcb4fc0f4f",
+    "size": 2010475,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "removed_metadata": [],
+    "pixel_stream_unchanged": true
+  },
+  {
+    "file": "macos-home-3.3.1.png",
+    "sha256": "d9574563c50dcd0a2b066d61b744c89b2e3c7d964f3ebe737d56605fe02a5556",
+    "size": 1856749,
+    "dimensions": [
+      1240,
+      1200
+    ],
+    "removed_metadata": [
+      "eXIf"
+    ],
+    "pixel_stream_unchanged": true
+  },
+  {
+    "file": "macos-settings-3.3.1.png",
+    "sha256": "0e912ca8cf7cd49880b2fe1c73819045a2ccdc93cdeccefc55ed875c67956933",
+    "size": 1910855,
+    "dimensions": [
+      1240,
+      1200
+    ],
+    "removed_metadata": [
+      "eXIf"
+    ],
+    "pixel_stream_unchanged": true
+  },
+  {
+    "file": "windows-home-3.3.1.png",
+    "sha256": "18add46aedd32122d2e70845e20dfd977c5ceeb053c6fbf464d50106dc3ce60b",
+    "size": 749820,
+    "dimensions": [
+      1240,
+      1200
+    ],
+    "removed_metadata": [],
+    "pixel_stream_unchanged": true
+  },
+  {
+    "file": "windows-settings-3.3.1.png",
+    "sha256": "a5b59c3777461114c58be935c3c0751a43cc0a81b2dc372c5bf56984e7c70541",
+    "size": 738245,
+    "dimensions": [
+      1240,
+      1200
+    ],
+    "removed_metadata": [],
+    "pixel_stream_unchanged": true
+  },
+  {
+    "file": "android-tv-pairing-demo-tv.2.png",
+    "sha256": "cffb9be547bd846db67d015517d3cbb7f99441304cb33ecf279674535d211bec",
+    "size": 146873,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "removed_metadata": [],
+    "pixel_stream_unchanged": true,
+    "provenance": "tv.2 genuine Compose QR demo, expired and synthetic; tv.4 local source currently staged"
+  },
+  {
+    "file": "android-3.3.3-book-fold-preview.png",
+    "sha256": "cc12a50c40a39c3a61c42bc62ae8c66c876dfaf1f4b868bc53d57a64b0c7f454",
+    "size": 4447080,
+    "dimensions": [
+      1980,
+      2420
+    ],
+    "removed_metadata": [],
+    "pixel_stream_unchanged": true,
+    "provenance": "exact local 3.3.3 b0a2948 genuine approved Compose UI preview; synthetic data; not public release",
+    "thumbnail": {
+      "file": "thumbs/android-3.3.3-book-fold-preview.jpg",
+      "sha256": "ae35c262e2fcc6a69a6ae93f33841b1054c3157a8de96330c26f9ff9b8b2dde1",
+      "size": 113268
+    }
+  },
+  {
+    "file": "android-3.3.3-tablet-landscape-preview.png",
+    "sha256": "feb0788704e31084308a47385aa6ec3f7f1ff131cd2d8d14ad0fbb3bc9d0da79",
+    "size": 6880263,
+    "dimensions": [
+      3520,
+      2200
+    ],
+    "removed_metadata": [],
+    "pixel_stream_unchanged": true,
+    "provenance": "exact local 3.3.3 b0a2948 genuine approved Compose UI preview; synthetic data; not public release",
+    "thumbnail": {
+      "file": "thumbs/android-3.3.3-tablet-landscape-preview.jpg",
+      "sha256": "f705b331b786902ef4b0edb416f0198d78a8978fd5ea61822c1c4a763bf9c577",
+      "size": 82919
+    }
+  },
+  {
+    "file": "android-3.3.3-tablet-portrait-preview.png",
+    "sha256": "d95f6484f039adb411f95b8919a00c862a034ef41d22087b731fff380815b685",
+    "size": 6259079,
+    "dimensions": [
+      2200,
+      3520
+    ],
+    "removed_metadata": [],
+    "pixel_stream_unchanged": true,
+    "provenance": "exact local 3.3.3 b0a2948 genuine approved Compose UI preview; synthetic data; not public release",
+    "thumbnail": {
+      "file": "thumbs/android-3.3.3-tablet-portrait-preview.jpg",
+      "sha256": "631d6981e9b186de286a426939fb647200111b5c037329e01eee4e394f3b9bb4",
+      "size": 81100
+    }
+  }
+]

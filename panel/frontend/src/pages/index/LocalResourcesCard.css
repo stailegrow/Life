@@ -1,0 +1,129 @@
+/* One-screen overview: speed, connections and host resources side by side. */
+.ov-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--ov-gap, 12px);
+  align-items: stretch;
+}
+
+.ov-bottom > .ant-card {
+  height: 100%;
+}
+
+@media (max-width: 1280px) {
+  .ov-bottom {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .ov-bottom > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .ov-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+.res-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.res-usage-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.res-usage-pct {
+  font-family: var(--lp-mono, monospace);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ant-color-text);
+}
+
+.res-track {
+  position: relative;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.res-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: var(--ant-color-primary);
+  transition: width 0.6s ease;
+}
+
+.res-fill.is-warn {
+  background: var(--ant-color-warning);
+}
+
+.res-fill.is-crit {
+  background: var(--ant-color-error);
+}
+
+.res-detail {
+  margin-top: 5px;
+  font-family: var(--lp-mono, monospace);
+  font-size: 11.5px;
+  color: var(--ant-color-text-tertiary);
+}
+
+.res-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px 12px;
+  margin: 2px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--ant-color-border-secondary);
+  font-size: 12.5px;
+}
+
+.res-facts dt {
+  color: var(--ant-color-text-tertiary);
+  white-space: nowrap;
+}
+
+.res-facts dd {
+  margin: 0;
+  text-align: right;
+  font-family: var(--lp-mono, monospace);
+  color: var(--ant-color-text);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.res-ip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.res-ip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.res-ip span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.res-ip.is-hidden span {
+  filter: blur(5px);
+  user-select: none;
+}

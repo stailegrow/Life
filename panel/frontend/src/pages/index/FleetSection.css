@@ -1,0 +1,429 @@
+.fleet {
+  --fleet-accent: var(--ant-color-primary);
+  --fleet-line: var(--ant-color-border-secondary);
+  --fleet-line-strong: var(--ant-color-border);
+  --fleet-card: var(--ant-color-bg-container);
+  --fleet-text: var(--ant-color-text);
+  --fleet-text-2: var(--ant-color-text-secondary);
+  --fleet-text-3: var(--ant-color-text-tertiary);
+  --fleet-mono: var(--ant-font-family-code, ui-monospace, Menlo, monospace);
+  --fleet-cols: minmax(170px, 1.35fr) 104px minmax(110px, 1fr) minmax(110px, 1fr)
+    minmax(150px, 1.6fr) 92px 92px 70px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  container: fleet / inline-size;
+}
+
+/* ---------- head ---------- */
+
+.fleet-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.fleet-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.fleet-count,
+.fleet-totals {
+  font-family: var(--fleet-mono);
+  font-size: 12px;
+  color: var(--fleet-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.fleet-count b,
+.fleet-totals b {
+  color: var(--fleet-accent);
+  font-weight: 600;
+}
+
+.fleet-totals {
+  display: flex;
+  gap: 18px;
+}
+
+.fleet-totals .anticon {
+  font-size: 10px;
+  color: var(--fleet-text-3);
+}
+
+/* ---------- board ---------- */
+
+.fleet-board {
+  background: var(--fleet-card);
+  border: 1px solid var(--fleet-line);
+  border-radius: var(--ant-border-radius-lg, 3px);
+  overflow: hidden;
+}
+
+.fleet-row {
+  display: grid;
+  grid-template-columns: var(--fleet-cols);
+  align-items: center;
+  column-gap: 16px;
+  padding: 0 14px;
+  min-height: 42px;
+  border-top: 1px solid var(--fleet-line);
+  transition: background-color 0.15s;
+}
+
+.fleet-row:not(.fleet-row-head):hover {
+  background: color-mix(in srgb, var(--fleet-text) 2.5%, transparent);
+}
+
+.fleet-row-head {
+  min-height: 36px;
+  border-top: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fleet-text-3);
+  white-space: nowrap;
+}
+
+.fleet-row-head .anticon {
+  font-size: 10px;
+}
+
+
+.fleet-row.is-offline > *:not(.fleet-c-name):not(.fleet-c-state),
+.fleet-row.is-disabled > *:not(.fleet-c-name):not(.fleet-c-state) {
+  opacity: 0.35;
+}
+
+.fleet-c-down,
+.fleet-c-up,
+.fleet-c-clients,
+.fleet-c-uptime {
+  text-align: right;
+  justify-self: end;
+}
+
+.fleet-num {
+  font-family: var(--fleet-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fleet-text);
+  white-space: nowrap;
+}
+
+.fleet-num b {
+  font-weight: 600;
+}
+
+.fleet-dim {
+  color: var(--fleet-text-3);
+}
+
+.fleet-c-down {
+  color: var(--fleet-text);
+}
+
+.fleet-mobile-only {
+  display: none;
+}
+
+/* ---------- name ---------- */
+
+.fleet-c-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fleet-code {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 22px;
+  font-family: var(--fleet-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--fleet-text);
+  border: 1px solid var(--fleet-line-strong);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.fleet-name-block {
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.fleet-name {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--fleet-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fleet-host {
+  font-family: var(--fleet-mono);
+  font-size: 10.5px;
+  color: var(--fleet-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- state ---------- */
+
+.fleet-c-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--fleet-mono);
+  font-size: 12px;
+  color: var(--fleet-text-2);
+  white-space: nowrap;
+}
+
+.fleet-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ant-color-success);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--ant-color-success) 60%, transparent);
+}
+
+.fleet-row.is-online .fleet-dot {
+  animation: fleet-pulse 2.4s ease-in-out infinite;
+}
+
+.fleet-row.is-offline .fleet-dot {
+  background: var(--ant-color-error);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ant-color-error) 20%, transparent);
+}
+
+.fleet-row.is-offline .fleet-state-text {
+  color: var(--ant-color-error);
+}
+
+.fleet-row.is-xray-down .fleet-dot {
+  background: var(--ant-color-warning);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ant-color-warning) 20%, transparent);
+}
+
+.fleet-row.is-disabled .fleet-dot {
+  background: var(--fleet-text-3);
+  box-shadow: none;
+}
+
+@keyframes fleet-pulse {
+  50% {
+    box-shadow: 0 0 14px color-mix(in srgb, var(--ant-color-success) 80%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fleet-row.is-online .fleet-dot {
+    animation: none;
+  }
+}
+
+.fleet-flag {
+  padding: 0 5px;
+  font-size: 10px;
+  line-height: 16px;
+  color: var(--ant-color-warning);
+  border: 1px solid color-mix(in srgb, var(--ant-color-warning) 45%, transparent);
+}
+
+/* ---------- meters ---------- */
+
+.fleet-meter {
+  display: grid;
+  grid-template-columns: 1fr 3.5ch;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fleet-meter-label {
+  display: none;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fleet-text-3);
+}
+
+.fleet-meter-track {
+  position: relative;
+  height: 4px;
+  background: var(--fleet-line);
+  overflow: hidden;
+}
+
+.fleet-meter-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--fleet-accent);
+  transition: width 0.6s ease;
+}
+
+.fleet-meter-fill.is-warn {
+  background: var(--ant-color-warning);
+}
+
+.fleet-meter-fill.is-crit {
+  background: var(--ant-color-error);
+}
+
+.fleet-meter-value {
+  font-family: var(--fleet-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fleet-text);
+  text-align: right;
+}
+
+/* ---------- chart ---------- */
+
+.fleet-c-chart {
+  min-width: 0;
+  height: 34px;
+  overflow: hidden;
+}
+
+.fleet-chart-empty {
+  height: 100%;
+  border-bottom: 1px dashed var(--fleet-line);
+}
+
+/* ---------- narrower desktops: drop the least useful columns ---------- */
+
+@container fleet (max-width: 1180px) {
+  .fleet-board {
+    --fleet-cols: minmax(160px, 1.3fr) 96px minmax(90px, 1fr) minmax(90px, 1fr)
+      minmax(120px, 1.4fr) 88px 88px 64px;
+  }
+
+  .fleet-c-uptime {
+    display: none;
+  }
+}
+
+@container fleet (max-width: 940px) {
+  .fleet-board {
+    --fleet-cols: minmax(150px, 1.4fr) 92px minmax(80px, 1fr) minmax(80px, 1fr) 88px 88px 60px;
+  }
+
+  .fleet-c-chart {
+    display: none;
+  }
+}
+
+/* ---------- phones: each row becomes a compact card ---------- */
+
+@media (max-width: 768px) {
+  .fleet-totals {
+    gap: 12px;
+  }
+
+  .fleet-row-head {
+    display: none;
+  }
+
+  .fleet-row {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'name state'
+      'cpu mem'
+      'chart chart'
+      'down up'
+      'clients uptime';
+    row-gap: 8px;
+    padding: 12px 14px;
+  }
+
+  .fleet-row:first-of-type {
+    border-top: 0;
+  }
+
+  .fleet-c-name {
+    grid-area: name;
+  }
+
+  .fleet-c-state {
+    grid-area: state;
+    justify-self: end;
+  }
+
+  .fleet-c-cpu {
+    grid-area: cpu;
+  }
+
+  .fleet-c-mem {
+    grid-area: mem;
+  }
+
+  .fleet-c-chart {
+    grid-area: chart;
+    display: block;
+  }
+
+  .fleet-c-down {
+    grid-area: down;
+    justify-self: start;
+  }
+
+  .fleet-c-up {
+    grid-area: up;
+  }
+
+  .fleet-c-clients {
+    grid-area: clients;
+    justify-self: start;
+  }
+
+  .fleet-c-uptime {
+    grid-area: uptime;
+    display: block;
+  }
+
+  .fleet-meter {
+    grid-template-columns: auto 1fr 3.5ch;
+  }
+
+  .fleet-meter-label,
+  .fleet-mobile-only {
+    display: inline-block;
+  }
+}
+
+.fleet-row-head .fleet-c-chart {
+  height: auto;
+}
+
+.fleet-row-head > * {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* The panel's own server leads the board. */
+.fleet-row.is-local {
+  background: linear-gradient(90deg, rgba(255, 122, 31, 0.12), transparent 55%);
+  box-shadow: inset 3px 0 0 var(--fleet-accent);
+}
+
+.fleet-row.is-local .fleet-code {
+  background: var(--fleet-accent);
+  border-color: var(--fleet-accent);
+  color: #fff;
+}

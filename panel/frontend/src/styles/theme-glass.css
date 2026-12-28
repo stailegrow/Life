@@ -1,0 +1,824 @@
+/* Life Panel — "Glass" theme, ported from NetPulse.
+   Warm dark backdrop with blurred colour fields, frosted translucent surfaces,
+   orange accent. Loaded last in every entry; upstream CSS stays untouched. */
+
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+
+:root {
+  --lp-page-bg:
+    radial-gradient(900px 700px at 92% 100%, rgba(255, 110, 30, 0.42), transparent 60%),
+    radial-gradient(800px 600px at 8% 10%, rgba(40, 130, 150, 0.28), transparent 60%),
+    radial-gradient(900px 700px at 55% 45%, rgba(110, 70, 45, 0.45), transparent 70%), #16120f;
+  --lp-bg: #16120f;
+  --lp-surface: rgba(255, 255, 255, 0.055);
+  --lp-surface-2: rgba(255, 255, 255, 0.08);
+  --lp-surface-3: rgba(255, 255, 255, 0.12);
+  --lp-border: rgba(255, 255, 255, 0.12);
+  --lp-line: rgba(255, 255, 255, 0.09);
+  --lp-line-2: rgba(255, 255, 255, 0.15);
+  --lp-line-3: rgba(255, 255, 255, 0.26);
+  --lp-overlay: rgba(36, 29, 24, 0.94);
+  --lp-overlay-soft: rgba(30, 24, 20, 0.72);
+  --lp-sunk: rgba(0, 0, 0, 0.22);
+  --lp-text: #f6f1ec;
+  --lp-text-2: #cfc5bc;
+  --lp-muted: #9c9188;
+  --lp-dim: #62584f;
+  --lp-accent: #ff7a1f;
+  --lp-accent-hover: #ff8d3d;
+  --lp-accent-soft: rgba(255, 122, 31, 0.16);
+  --lp-accent-glow: rgba(255, 122, 31, 0.35);
+  --lp-accent-from: #ffa45c;
+  --lp-accent-to: #ff6a1a;
+  --lp-ok: #43dc98;
+  --lp-warn: #f7cb4a;
+  --lp-bad: #ff4d6a;
+  --lp-info: #6db9ff;
+  --lp-blur: blur(22px) saturate(140%);
+  --lp-blur-soft: blur(14px);
+  --lp-r-ctl: 10px;
+  --lp-r-card: 16px;
+  --lp-r-pop: 14px;
+  --lp-edge: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --lp-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  --lp-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Inter Variable',
+    Inter, Roboto, sans-serif;
+  --lp-mono: 'SF Mono', 'JetBrains Mono Variable', 'JetBrains Mono', Menlo, Consolas, monospace;
+}
+
+/* Black glass: same surfaces, colour fields dimmed on near-black. */
+html[data-theme='ultra-dark'] {
+  --lp-page-bg:
+    radial-gradient(900px 700px at 92% 100%, rgba(255, 110, 30, 0.16), transparent 60%),
+    radial-gradient(800px 600px at 8% 10%, rgba(40, 130, 150, 0.12), transparent 60%), #050505;
+  --lp-bg: #050505;
+  --lp-overlay: rgba(22, 20, 19, 0.95);
+  --lp-overlay-soft: rgba(14, 13, 12, 0.75);
+}
+
+html {
+  background: var(--lp-bg);
+}
+
+body.dark {
+  min-height: 100vh;
+  font-family: var(--lp-sans);
+  color: var(--lp-text);
+  background: var(--lp-page-bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.dark ::selection {
+  background: var(--lp-accent);
+  color: #fff;
+}
+
+/* ================================================================ shells */
+
+body.dark .is-dark {
+  --bg-page: transparent;
+  --bg-card: var(--lp-surface);
+}
+
+body.dark .ant-layout,
+body.dark .ant-layout-content {
+  background: transparent !important;
+}
+
+body.dark .content-area {
+  max-width: 1760px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 12px 16px 16px !important;
+}
+
+@media (max-width: 900px) {
+  body.dark .content-area {
+    padding: 66px 12px 16px !important;
+  }
+}
+
+/* ================================================================ surfaces */
+
+body.dark .ant-card,
+body.dark .fleet-board {
+  background: var(--lp-surface) !important;
+  border: 1px solid var(--lp-border) !important;
+  border-radius: var(--lp-r-card) !important;
+  box-shadow: var(--lp-edge), var(--lp-shadow) !important;
+  -webkit-backdrop-filter: var(--lp-blur);
+  backdrop-filter: var(--lp-blur);
+}
+
+body.dark .ant-card-hoverable:hover {
+  border-color: var(--lp-line-3) !important;
+}
+
+body.dark .ant-card-head {
+  border-bottom-color: var(--lp-line) !important;
+  background: transparent;
+}
+
+body.dark .ant-card-head-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--lp-text);
+}
+
+body.dark .ant-card .ant-card {
+  background: rgba(255, 255, 255, 0.035) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Popups: dense frosted overlay so text stays readable over anything. */
+body.dark .ant-dropdown .ant-dropdown-menu,
+body.dark .ant-select-dropdown,
+body.dark .ant-picker-dropdown .ant-picker-panel-container,
+body.dark .ant-popover .ant-popover-inner,
+body.dark .ant-menu-submenu-popup > .ant-menu,
+body.dark .ant-cascader-dropdown,
+body.dark .ant-message-notice-content,
+body.dark .ant-notification-notice {
+  background: var(--lp-overlay) !important;
+  border: 1px solid var(--lp-line-2);
+  border-radius: var(--lp-r-pop) !important;
+  box-shadow: var(--lp-edge), 0 18px 50px rgba(0, 0, 0, 0.45) !important;
+  -webkit-backdrop-filter: var(--lp-blur);
+  backdrop-filter: var(--lp-blur);
+}
+
+body.dark .ant-popover .ant-popover-arrow::before {
+  background: var(--lp-overlay);
+}
+
+body.dark .ant-dropdown-menu-item,
+body.dark .ant-select-item,
+body.dark .ant-menu-submenu-popup .ant-menu-item {
+  border-radius: 8px !important;
+}
+
+body.dark .ant-modal .ant-modal-content,
+body.dark .ant-drawer .ant-drawer-content {
+  background: var(--lp-overlay) !important;
+  border: 1px solid var(--lp-line-2);
+  box-shadow: var(--lp-edge), 0 30px 80px rgba(0, 0, 0, 0.55) !important;
+  -webkit-backdrop-filter: var(--lp-blur);
+  backdrop-filter: var(--lp-blur);
+}
+
+body.dark .ant-modal .ant-modal-content {
+  border-radius: 20px !important;
+}
+
+body.dark .ant-modal-header,
+body.dark .ant-drawer-header {
+  background: transparent !important;
+}
+
+body.dark .ant-modal-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+body.dark .ant-modal-mask,
+body.dark .ant-drawer-mask {
+  background: rgba(10, 7, 5, 0.55) !important;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+body.dark .ant-tooltip .ant-tooltip-inner {
+  background: #3a2f28;
+  border: 1px solid var(--lp-line-2);
+  border-radius: 8px;
+}
+
+/* ================================================================ controls */
+
+body.dark .ant-btn {
+  box-shadow: none;
+  font-weight: 500;
+}
+
+body.dark .ant-btn-default,
+body.dark .ant-btn-dashed {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: var(--lp-line-2) !important;
+  color: var(--lp-text) !important;
+}
+
+body.dark .ant-btn-default:not(:disabled):hover,
+body.dark .ant-btn-dashed:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.11) !important;
+  border-color: var(--lp-line-3) !important;
+}
+
+body.dark .ant-btn-primary:not(:disabled):not(.ant-btn-dangerous) {
+  background: var(--lp-accent);
+  border-color: var(--lp-accent);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(255, 122, 31, 0.3);
+}
+
+body.dark .ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):hover {
+  background: var(--lp-accent-hover);
+  box-shadow: 0 8px 22px rgba(255, 122, 31, 0.4);
+}
+
+body.dark .ant-btn-primary.ant-btn-dangerous:not(:disabled) {
+  box-shadow: 0 6px 18px rgba(255, 77, 106, 0.28);
+}
+
+body.dark .ant-btn-text:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.dark .ant-input,
+body.dark .ant-input-affix-wrapper,
+body.dark .ant-input-number,
+body.dark .ant-input-number-group-addon,
+body.dark .ant-input-group-addon,
+body.dark .ant-select-selector,
+body.dark .ant-select .ant-select-selector,
+body.dark .ant-picker,
+body.dark textarea.ant-input {
+  background: var(--lp-sunk) !important;
+  border-color: var(--lp-line-2) !important;
+}
+
+body.dark .ant-input-affix-wrapper > input.ant-input,
+body.dark .ant-input-affix-wrapper textarea {
+  background: transparent !important;
+}
+
+body.dark .ant-input:focus,
+body.dark .ant-input-focused,
+body.dark .ant-input-affix-wrapper-focused,
+body.dark .ant-select-focused .ant-select-selector,
+body.dark .ant-picker-focused,
+body.dark .ant-input-number-focused {
+  border-color: var(--lp-accent) !important;
+  box-shadow: 0 0 0 3px var(--lp-accent-soft) !important;
+}
+
+body.dark .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background: var(--lp-accent-soft) !important;
+  color: var(--lp-text) !important;
+}
+
+body.dark .ant-switch {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+body.dark .ant-switch.ant-switch-checked {
+  background: var(--lp-accent);
+  box-shadow: 0 0 12px rgba(255, 122, 31, 0.35);
+}
+
+body.dark .ant-segmented {
+  background: var(--lp-sunk);
+  border: 1px solid var(--lp-line);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+body.dark .ant-segmented .ant-segmented-item {
+  border-radius: 999px;
+}
+
+body.dark .ant-segmented .ant-segmented-item-selected,
+body.dark .ant-segmented .ant-segmented-thumb {
+  background: var(--lp-accent);
+  color: #fff;
+  border-radius: 999px;
+}
+
+body.dark .ant-radio-button-wrapper {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--lp-line-2) !important;
+}
+
+body.dark .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+  background: var(--lp-accent) !important;
+  border-color: var(--lp-accent) !important;
+  color: #fff !important;
+}
+
+/* Tabs become pill buttons, like the NetPulse settings switcher. */
+body.dark .ant-tabs-top > .ant-tabs-nav::before,
+body.dark .ant-tabs-bottom > .ant-tabs-nav::before {
+  border-bottom-color: var(--lp-line) !important;
+}
+
+body.dark .ant-tabs:not(.ant-tabs-card) > .ant-tabs-nav .ant-tabs-ink-bar {
+  display: none;
+}
+
+body.dark .ant-tabs:not(.ant-tabs-card):not(.ant-tabs-left):not(.ant-tabs-right)
+  > .ant-tabs-nav
+  .ant-tabs-tab {
+  padding: 5px 12px;
+  margin: 0 5px 8px 0 !important;
+  border: 1px solid var(--lp-line-2);
+  border-radius: var(--lp-r-ctl);
+  background: rgba(255, 255, 255, 0.05);
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+body.dark .ant-tabs:not(.ant-tabs-card) > .ant-tabs-nav .ant-tabs-tab:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body.dark .ant-tabs:not(.ant-tabs-card):not(.ant-tabs-left):not(.ant-tabs-right)
+  > .ant-tabs-nav
+  .ant-tabs-tab.ant-tabs-tab-active {
+  background: var(--lp-accent);
+  border-color: var(--lp-accent);
+  box-shadow: 0 6px 18px rgba(255, 122, 31, 0.28);
+}
+
+body.dark .ant-tabs > .ant-tabs-nav .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #fff !important;
+}
+
+body.dark .ant-tabs-card > .ant-tabs-nav .ant-tabs-tab {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: var(--lp-line-2) !important;
+}
+
+body.dark .ant-tabs-card > .ant-tabs-nav .ant-tabs-tab-active {
+  background: var(--lp-accent-soft) !important;
+}
+
+/* ================================================================ data */
+
+body.dark .ant-table {
+  background: transparent !important;
+}
+
+body.dark .ant-table-thead > tr > th {
+  background: transparent !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--lp-muted) !important;
+  border-bottom: 1px solid var(--lp-line-2) !important;
+}
+
+body.dark .ant-table-thead > tr > th::before {
+  display: none;
+}
+
+body.dark .ant-table-tbody > tr > td {
+  border-bottom-color: var(--lp-line) !important;
+}
+
+body.dark .ant-table-tbody > tr.ant-table-row:hover > td {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+body.dark .ant-table-tbody > tr.ant-table-row-selected > td {
+  background: rgba(255, 122, 31, 0.1) !important;
+}
+
+body.dark .ant-pagination .ant-pagination-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--lp-line-2);
+}
+
+body.dark .ant-pagination .ant-pagination-item-active {
+  background: var(--lp-accent);
+  border-color: var(--lp-accent);
+}
+
+body.dark .ant-pagination .ant-pagination-item-active a {
+  color: #fff !important;
+}
+
+body.dark .ant-tag {
+  border-radius: 7px;
+  border-color: var(--lp-line-2);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+body.dark .ant-tag-blue,
+body.dark .ant-tag-geekblue,
+body.dark .ant-tag-processing {
+  color: var(--lp-info) !important;
+  background: rgba(109, 185, 255, 0.1) !important;
+  border-color: rgba(109, 185, 255, 0.3) !important;
+}
+
+body.dark .ant-tag-purple,
+body.dark .ant-tag-magenta {
+  color: #c49bff !important;
+  background: rgba(196, 155, 255, 0.1) !important;
+  border-color: rgba(196, 155, 255, 0.3) !important;
+}
+
+body.dark .ant-tag-green,
+body.dark .ant-tag-success,
+body.dark .ant-tag-lime {
+  color: var(--lp-ok) !important;
+  background: rgba(67, 220, 152, 0.1) !important;
+  border-color: rgba(67, 220, 152, 0.3) !important;
+}
+
+body.dark .ant-tag-orange,
+body.dark .ant-tag-gold,
+body.dark .ant-tag-volcano {
+  color: #ffab4d !important;
+  background: rgba(255, 171, 77, 0.1) !important;
+  border-color: rgba(255, 171, 77, 0.3) !important;
+}
+
+body.dark .ant-progress-inner {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body.dark .ant-badge-count {
+  box-shadow: none;
+}
+
+body.dark .ant-alert {
+  border-radius: 12px;
+  background: var(--lp-surface) !important;
+  border: 1px solid var(--lp-line-2) !important;
+  -webkit-backdrop-filter: var(--lp-blur-soft);
+  backdrop-filter: var(--lp-blur-soft);
+}
+
+body.dark .ant-alert-error {
+  border-color: rgba(255, 77, 106, 0.4) !important;
+}
+
+body.dark .ant-alert-warning {
+  border-color: rgba(247, 203, 74, 0.35) !important;
+}
+
+body.dark .ant-alert-info {
+  border-color: rgba(109, 185, 255, 0.35) !important;
+}
+
+body.dark .ant-alert-success {
+  border-color: rgba(67, 220, 152, 0.35) !important;
+}
+
+body.dark .ant-empty-description {
+  color: var(--lp-muted);
+}
+
+body.dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+body.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+body.dark ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ================================================================ numbers */
+
+body.dark .ov-tile-number,
+body.dark .ov-foot-value,
+body.dark .ov-legend-num,
+body.dark .ov-panel-version,
+body.dark .ant-statistic-content,
+body.dark code,
+body.dark kbd {
+  font-family: var(--lp-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+body.dark .ov-tile-number {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+body.dark .ov-kicker,
+body.dark .ant-statistic-title {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--lp-muted);
+}
+
+body.dark .ov-state {
+  border-radius: 999px;
+  border-color: var(--lp-line-2);
+  background: rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: var(--lp-blur-soft);
+  backdrop-filter: var(--lp-blur-soft);
+}
+
+body.dark .ov-state[data-state='running'] .ov-state-dot {
+  background: var(--lp-ok);
+  box-shadow: 0 0 10px rgba(67, 220, 152, 0.6);
+}
+
+body.dark .ov-panel-version {
+  cursor: default;
+  color: var(--lp-muted);
+}
+
+body.dark .ov-rule {
+  border-color: var(--lp-line);
+}
+
+body.dark .ov-section-label .ov-kicker {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lp-text-2);
+}
+
+/* ================================================================ login */
+
+body.dark .login-app.is-dark,
+body.dark .login-app.is-dark.is-ultra {
+  --bg-page: transparent;
+  --bg-card: rgba(255, 255, 255, 0.06);
+  --bg-card-solid: rgba(36, 29, 24, 0.94);
+  --color-text: var(--lp-text);
+  --color-text-subtle: var(--lp-muted);
+  --color-accent: var(--lp-accent);
+  --color-border: var(--lp-border);
+  --shadow-card: var(--lp-edge), 0 30px 80px rgba(0, 0, 0, 0.45);
+  --blob-1: rgba(40, 130, 150, 0.5);
+  --blob-2: rgba(255, 110, 30, 0.6);
+  --blob-3: rgba(110, 70, 45, 0.6);
+  --blob-4: rgba(255, 160, 80, 0.22);
+  --blob-5: rgba(60, 110, 120, 0.3);
+  --grid-color: transparent;
+  --vignette: none;
+  background: var(--lp-bg);
+}
+
+body.dark .login-app.is-dark.is-ultra {
+  --blob-1: rgba(40, 130, 150, 0.2);
+  --blob-2: rgba(255, 110, 30, 0.25);
+  --blob-3: rgba(110, 70, 45, 0.18);
+  --blob-4: rgba(255, 160, 80, 0.08);
+  --blob-5: rgba(60, 110, 120, 0.1);
+}
+
+body.dark .login-app .login-card {
+  max-width: 420px;
+  padding: 40px 36px 30px;
+  border-radius: 24px;
+  -webkit-backdrop-filter: blur(30px) saturate(150%);
+  backdrop-filter: blur(30px) saturate(150%);
+}
+
+body.dark .login-app .login-card::before {
+  border-radius: 24px;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0) 38%,
+    rgba(255, 122, 31, 0.35) 100%
+  );
+}
+
+body.dark .login-app .brand {
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 4px;
+}
+
+body.dark .login-app .brand-mark {
+  filter: drop-shadow(0 10px 26px rgba(255, 122, 31, 0.45));
+  animation: lp-mark-float 7s ease-in-out infinite;
+}
+
+@keyframes lp-mark-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-4deg);
+  }
+}
+
+body.dark .login-app .brand-name {
+  font-size: 30px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--lp-text);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+body.dark .login-app .welcome {
+  margin: 4px 0 26px;
+  min-height: 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--lp-muted);
+}
+
+body.dark .login-app .welcome b {
+  font-weight: 400;
+}
+
+body.dark .login-app .login-form .ant-form-item-label > label {
+  font-size: 13px;
+  color: var(--lp-text-2);
+}
+
+body.dark .login-app .login-form .ant-input-affix-wrapper {
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.28) !important;
+}
+
+body.dark .login-app .submit-row .ant-btn {
+  height: 48px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+body.dark .login-app .toolbar-btn {
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--lp-line-2) !important;
+  -webkit-backdrop-filter: var(--lp-blur-soft);
+  backdrop-filter: var(--lp-blur-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.dark .login-app .brand-mark {
+    animation: none;
+  }
+}
+
+/* ================================================================ subscription page */
+
+body.dark .subscription-page.is-dark,
+body.dark .subscription-page.is-dark.is-ultra {
+  --sub-grad-from: #ffa45c;
+  --sub-grad-to: #ff6a1a;
+  --sub-ink-from: #ffb27a;
+  --sub-ink-to: #ff8d3d;
+  --sub-accent: #ff7a1f;
+  --bg-page: transparent;
+  --sub-card-bg: var(--lp-surface);
+  --sub-card-border: var(--lp-border);
+  --sub-card-shadow: var(--lp-edge), var(--lp-shadow);
+  --sub-card-sheen: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 122, 31, 0.3) 100%
+  );
+  --sub-blob-1: rgba(255, 110, 30, 0.3);
+  --sub-blob-2: rgba(40, 130, 150, 0.25);
+  --sub-grid: transparent;
+  --sub-hairline: linear-gradient(90deg, rgba(255, 164, 92, 0.5), rgba(255, 106, 26, 0.5));
+  --sub-tile-bg: rgba(255, 255, 255, 0.045);
+  --sub-tile-border: var(--lp-line);
+  --sub-row-bg: rgba(255, 255, 255, 0.04);
+  --sub-row-border: var(--lp-line);
+  --sub-row-bg-hover: rgba(255, 255, 255, 0.08);
+  --sub-row-border-hover: rgba(255, 122, 31, 0.45);
+  --sub-row-glow: rgba(255, 122, 31, 0.3);
+  --sub-glass-bg: rgba(255, 255, 255, 0.06);
+}
+
+/* The affix wrapper already draws the field; its inner input must stay bare. */
+body.dark .ant-input-affix-wrapper > input.ant-input,
+body.dark .ant-input-affix-wrapper > textarea.ant-input,
+body.dark .ant-input-affix-wrapper .ant-input:focus {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.dark .ant-tabs-tab .ant-tabs-tab-icon,
+body.dark .ant-tabs-tab .anticon {
+  margin-inline-end: 8px !important;
+}
+
+/* ================================================================ command palette */
+
+body.dark .command-palette-backdrop,
+body.dark .command-palette-backdrop.ultra {
+  background: rgba(10, 7, 5, 0.5) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+body.dark .command-palette-modal,
+html[data-theme='ultra-dark'] body.dark .command-palette-modal {
+  background: var(--lp-overlay) !important;
+  color: var(--lp-text) !important;
+  border: 1px solid var(--lp-line-2) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--lp-edge), 0 30px 80px rgba(0, 0, 0, 0.6) !important;
+  -webkit-backdrop-filter: var(--lp-blur);
+  backdrop-filter: var(--lp-blur);
+}
+
+body.dark .command-palette-modal .command-palette-header,
+body.dark .command-palette-modal .command-palette-footer {
+  border-color: var(--lp-line) !important;
+  background: transparent !important;
+}
+
+body.dark .command-palette-search-icon,
+body.dark .command-palette-search-icon.spinning {
+  color: var(--lp-accent) !important;
+}
+
+body.dark .command-palette-modal .command-palette-input {
+  color: var(--lp-text) !important;
+}
+
+body.dark .command-palette-modal .command-palette-input::placeholder,
+body.dark .command-palette-modal .command-palette-group-title,
+body.dark .command-palette-modal .command-palette-item-subtitle,
+body.dark .command-palette-modal .command-palette-empty {
+  color: var(--lp-muted) !important;
+}
+
+body.dark .command-palette-modal .command-palette-item {
+  border-radius: 12px !important;
+}
+
+body.dark .command-palette-modal .command-palette-item.active {
+  background: var(--lp-accent) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(255, 122, 31, 0.3);
+}
+
+body.dark .command-palette-modal .command-palette-item.active .command-palette-item-subtitle,
+body.dark .command-palette-modal .command-palette-item.active .command-palette-item-icon {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+body.dark .command-palette-modal .command-palette-kbd {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid var(--lp-line) !important;
+  color: var(--lp-text-2) !important;
+  border-radius: 6px;
+}
+
+body.dark .command-palette-modal .command-palette-action-btn {
+  color: var(--lp-text-2) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+body.dark .command-palette-modal .command-palette-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Upstream tables pin a pixel min-width (scroll.x = sum of column widths), which
+   overflows next to the sidebar. Let them size to the viewport instead. */
+body.dark .ant-table-wrapper .ant-table-content > table,
+body.dark .ant-table-wrapper .ant-table-body > table,
+body.dark .ant-table-wrapper .ant-table-header > table {
+  width: 100% !important;
+  min-width: 0 !important;
+  table-layout: auto !important;
+}
+
+body.dark .ant-table-wrapper colgroup col {
+  width: auto !important;
+  min-width: 0 !important;
+}
+
+body.dark .ant-table-wrapper .ant-table-cell {
+  word-break: normal;
+}
+
+body.dark .table-speed-tag {
+  width: 160px !important;
+}
+
+body.dark .ant-table-wrapper .ant-tag,
+body.dark .ant-table-wrapper .ant-badge-status-text,
+body.dark .ant-table-wrapper .ant-table-cell > .ant-space {
+  white-space: nowrap;
+  flex-wrap: nowrap;
+}
+
+/* In auto layout a nowrap ellipsis cell grows to its full text; max-width 0 makes
+   it take only the space left over and truncate, as with the upstream fixed layout. */
+body.dark .ant-table-wrapper .ant-table-cell-ellipsis {
+  max-width: 0;
+  min-width: 110px;
+}
