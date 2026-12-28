@@ -1,0 +1,26 @@
+{
+  "sourceCommit": "d30e990f74e246145e7be286b24a8e39859d519e",
+  "description": "Documentation-only refinements on main. The release tags resolve to the original source commit; source-snapshots.json records hashes at that commit, not the overlay. No source or build inputs changed.",
+  "files": [
+    {
+      "path": "clients/macos/README.md",
+      "sourceSnapshotSha256": "cab2bbb427d98f5bd1eb601f96ae61066f9e04a1f7d2230cd2393cbaac10ca77",
+      "docsOverlaySha256": "39036084355b35a2c0b6c37b792eada4df7e530f7532a5f45e2e93613542020f"
+    },
+    {
+      "path": "clients/windows/README.md",
+      "sourceSnapshotSha256": "b8dd8b9231ddf5aa8a4920329dfe0410f784e3f7a75e119b3d5b632c5cc65626",
+      "docsOverlaySha256": "2eef4d8b1e04bb3cc14df1589704c4d62b5a660483f176f1e53cc11180b83a4b"
+    },
+    {
+      "path": "clients/android/README.md",
+      "sourceSnapshotSha256": "ba2ff7e6dfd7860685ca947a91fc592d79f4a4b3aa93126a357f0caf4d8c08e6",
+      "docsOverlaySha256": "8c699925f90ad4901240382653beeb1e85525cbd56445a7b495a407a2bb28b64"
+    },
+    {
+      "path": "clients/android-tv/README.md",
+      "sourceSnapshotSha256": "ba2ff7e6dfd7860685ca947a91fc592d79f4a4b3aa93126a357f0caf4d8c08e6",
+      "docsOverlaySha256": "c7c26785c0ea92b4e56f9b257a80b18827801af18a2ca7e65e4551c00cec7643"
+    }
+  ]
+}

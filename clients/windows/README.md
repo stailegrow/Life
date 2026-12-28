@@ -10,16 +10,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/stailegrow/LifeVPN-Win/releases/latest"><img src="https://img.shields.io/github/v/release/stailegrow/LifeVPN-Win?style=for-the-badge&label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=f97316" alt="Последняя версия"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-1a1a22?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10 и 11">
   <img src="https://img.shields.io/badge/x64-1a1a22?style=for-the-badge" alt="x64">
   <img src="https://img.shields.io/badge/Xray--core-26.12.22-1a1a22?style=for-the-badge" alt="Ядро Xray-core 26.12.22">
 </p>
 
 <p align="center">
-  <a href="https://github.com/stailegrow/LifeVPN-Win/releases/latest"><b>⬇ Скачать для Windows</b></a>
+  <a href="../../README.md#скачать"><b>⬇ Скачать для Windows</b></a>
   &nbsp;·&nbsp; <a href="#установка">Установка</a>
-  &nbsp;·&nbsp; <a href="https://github.com/stailegrow/lifevpn-macos">Версия для macOS</a>
+  &nbsp;·&nbsp; <a href="../macos/">Версия для macOS</a>
   &nbsp;·&nbsp; <a href="#english">English</a>
 </p>
 
@@ -59,7 +58,7 @@ Life VPN настраивает сам.
     <td width="50%" valign="top">
       <img src="docs/screenshots/settings.png" alt="Настройки и темы">
       <h3>Настройки</h3>
-      Десять тем, живой фон, автоподключение при запуске, русский и английский.
+      Пять тем, живой фон, автоподключение при запуске, русский и английский.
     </td>
   </tr>
 </table>
@@ -99,13 +98,17 @@ Life VPN настраивает сам.
 - компактное окно с боковой панелью, которую можно свернуть до значков
 - обновления приходят сами — одной кнопкой, без ручной переустановки
 
+Исходный код 3.4.0 использует отдельный тег `windows-v…` в едином проекте Life.
+
+[Сборка и проверка релизов](../../BUILDING.md#windows-x64) · [Миграция](../../docs/MIGRATION.md)
+
 ## Установка
 
-1. Скачайте `LifeVPN-Setup-<версия>.exe` со страницы [последнего релиза](https://github.com/stailegrow/LifeVPN-Win/releases/latest).
+1. Скачайте `LifeVPN-Setup-<версия>.exe` со страницы [последнего релиза](../../README.md#скачать).
 2. Запустите установщик. Права администратора не нужны: приложение ставится
    в папку пользователя, ярлыки появляются на рабочем столе и в меню «Пуск».
-3. Установщик не подписан сертификатом, поэтому Windows SmartScreen при первом
-   запуске может показать предупреждение: «Подробнее» → «Выполнить в любом случае».
+3. Проверяйте подлинность релиза. Подпись издателя Ed25519 для обновлений
+   не является сертификатом Authenticode; Windows SmartScreen может показать предупреждение.
 
 Нужна версия без установки — берите `LifeVPN-<версия>-x64.zip`: распакуйте
 и запустите `LifeVPN.exe`. Такая копия сама не обновляется — новая версия
@@ -169,13 +172,13 @@ fast nodes and a clean, focused interface.
   per-node history graphs and a speed test across three sources.
 - **Routing log**: see which address went through the tunnel or direct, and
   export it to .txt.
-- **Ten themes** and a living aurora background.
+- **Five themes** and a living aurora background.
 - **Automatic updates**: new versions install with one click.
 
 **Install:** download `LifeVPN-Setup-<version>.exe` from the
-[latest release](https://github.com/stailegrow/LifeVPN-Win/releases/latest)
-and run it — no admin rights needed. The installer is unsigned, so SmartScreen
-may warn on first launch: More info → Run anyway. Requires Windows 10 or 11, 64-bit.
+[latest release](../../README.md#скачать)
+and run it — no admin rights needed. The update signature is distinct from Authenticode, so SmartScreen
+may warn on first launch. Verify the release before installation. Requires Windows 10 or 11, 64-bit.
 
 **Privacy:** no analytics, no telemetry, no accounts. Data stays on your PC.
 

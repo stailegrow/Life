@@ -6,13 +6,12 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/stailegrow/lifevpn-android?style=for-the-badge&label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=f97316" alt="Последняя версия"></a>
   <img src="https://img.shields.io/badge/Android-7.0%2B-1c1714?style=for-the-badge&logo=android&logoColor=white" alt="Android 7.0 и новее">
   <img src="https://img.shields.io/badge/Xray--core-26.12.22-1c1714?style=for-the-badge" alt="Ядро Xray-core 26.12.22">
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>⬇ Скачать APK</b></a>
+  <a href="../../README.md#скачать"><b>⬇ Скачать APK</b></a>
   &nbsp;·&nbsp; <a href="#установка">Установка</a>
   &nbsp;·&nbsp; <a href="#english">English</a>
 </p>
@@ -31,7 +30,7 @@ DNS и выбор приложений Life VPN настраивает сам.
 стиле с macOS-версией Life VPN. Остаются Life night с чёрным фоном, Персик
 и Роза, а также «Новый год» (по умолчанию при первом запуске 3.3.1, затем сохраняется выбранная тема); карточки стали прозрачнее, прежние цвета, форма, кнопка и живой фон сохранены.
 
-Версия 3.3.2 (versionCode 16), Xray-core 26.12.22. На Android можно закрепить блок подключения над нижней навигацией: Настройки → Поведение → «Блок подключения внизу». Выбор сохраняется; меню вкладок использует плавный световой контур без прямоугольной подсветки при нажатии и учитывает системное отключение анимации. Сборка ядра фиксирует `XRAY_VERSION`, `XRAY_CORE_VERSION` и `LIBXRAY_COMMIT`; инструкции — `Scripts/build-libxray.sh`. Канал обновлений и оформление Life VPN не изменены.
+Исходный код 3.4.0 (versionCode 18), Xray-core 26.12.22. На Android можно закрепить блок подключения над нижней навигацией: Настройки → Поведение → «Блок подключения внизу». Выбор сохраняется; меню вкладок использует плавный световой контур без прямоугольной подсветки при нажатии и учитывает системное отключение анимации. Сборка ядра фиксирует `XRAY_VERSION`, `XRAY_CORE_VERSION` и `LIBXRAY_COMMIT`; инструкции — `Scripts/build-libxray.sh`. Обновления проверяются в старом и едином каналах, с отдельным тегом Android. Адаптивный интерфейс поддерживает планшеты и складные устройства; подписку можно передавать на TV-клиент по одноразовому QR в локальной сети.
 
 ## Что внутри
 
@@ -54,9 +53,11 @@ DNS и выбор приложений Life VPN настраивает сам.
 - обновления приходят сами: приложение проверяет новые версии на GitHub, скачивает и ставит их в пару нажатий
 - русский и английский язык, переключаются на месте, без перезапуска
 
+[Сборка и проверка релизов](../../BUILDING.md#android-and-android-tv--google-tv) · [Телевизоры](../android-tv/) · [Миграция](../../docs/MIGRATION.md)
+
 ## Установка
 
-1. Скачайте `LifeVPN-<версия>.apk` со страницы [последнего релиза](../../releases/latest).
+1. Скачайте `LifeVPN-<версия>.apk` со страницы [последнего релиза](../../README.md#скачать).
 2. Откройте файл на телефоне. При первой установке Android попросит разрешить
    установку из этого источника — разрешите.
 
@@ -117,7 +118,7 @@ button, fast nodes and a clean interface — no accounts, no root.
 - **Automatic updates** from GitHub releases, installed in a couple of taps.
 
 **Install:** download the APK from the
-[latest release](../../releases/latest), open it on your phone and allow
+[latest release](../../README.md#скачать), open it on your phone and allow
 installs from that source when Android asks. Requires Android 7.0+ (arm64).
 
 **Privacy:** no analytics, no telemetry, no accounts. Data stays on your phone.

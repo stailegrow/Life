@@ -10,21 +10,20 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/stailegrow/lifevpn-macos/releases/latest"><img src="https://img.shields.io/github/v/release/stailegrow/lifevpn-macos?style=for-the-badge&label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=e5383b" alt="Последняя версия"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-1a1a22?style=for-the-badge&logo=apple&logoColor=white" alt="macOS 14 и новее">
   <img src="https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-1a1a22?style=for-the-badge" alt="Apple Silicon и Intel">
   <img src="https://img.shields.io/badge/Xray--core-26.12.22-1a1a22?style=for-the-badge" alt="Ядро Xray-core 26.12.22">
 </p>
 
 <p align="center">
-  <a href="https://github.com/stailegrow/Life/releases"><b>⬇ Скачать для macOS (теги macos-v…)</b></a>
+  <a href="../../README.md#скачать"><b>⬇ Скачать для macOS (теги macos-v…)</b></a>
   &nbsp;·&nbsp; <a href="#установка">Установка</a>
   &nbsp;·&nbsp; <a href="#english">English</a>
 </p>
 
 ---
 
-> **Переход на единый репозиторий Life.** Версия 3.4.0 является последним переходным выпуском этого репозитория. Дальнейшие выпуски macOS с тегами `macos-v…` находятся в [едином репозитории Life](https://github.com/stailegrow/Life/releases). Установленные версии получают подписанное обновление автоматически; старые релизы сохраняются.
+> **Переход на единый репозиторий Life.** Исходный код версии 3.4.0 находится в едином репозитории Life. Выпуски macOS используют теги `macos-v…`; [проверенные загрузки](../../README.md#скачать) указаны на главной странице. Установленные версии получают подписанное обновление автоматически; старые релизы сохраняются.
 
 ## Одна кнопка — и вы под защитой
 
@@ -60,7 +59,7 @@ Life VPN настраивает сам.
     <td width="50%" valign="top">
       <img src="docs/screenshots/settings.png" alt="Настройки и темы">
       <h3>Настройки</h3>
-      Десять тем, живой фон, автоподключение при запуске, русский и английский.
+      Пять тем, живой фон, автоподключение при запуске, русский и английский.
     </td>
   </tr>
 </table>
@@ -100,9 +99,11 @@ Life VPN настраивает сам.
 - компактное окно с боковой панелью, которую можно свернуть до значков
 - обновления приходят сами — одной кнопкой, без переустановки
 
+[Сборка и проверка релизов](../../BUILDING.md#macos-intel-and-apple-silicon) · [Миграция](../../docs/MIGRATION.md)
+
 ## Установка
 
-1. Скачайте `LifeVPN-<версия>.zip` со страницы [последнего релиза](https://github.com/stailegrow/lifevpn-macos/releases/latest).
+1. Скачайте `LifeVPN-<версия>.zip` со страницы [последнего релиза](../../README.md#скачать).
 2. Распакуйте архив и перенесите **LifeVPN.app** в «Программы».
 3. При первом запуске macOS спросит разрешение: приложение подписано без
    учётной записи разработчика Apple. Откройте его правым кликом → «Открыть»,
@@ -163,11 +164,11 @@ fast nodes and a clean, focused interface.
   per-node history graphs and a speed test across three sources.
 - **Routing log**: see which address went through the tunnel or direct, and
   export it to .txt.
-- **Ten themes** and a living aurora background.
+- **Five themes** and a living aurora background.
 - **Automatic updates**: new versions install with one click.
 
 **Install:** download the zip from the
-[latest release](https://github.com/stailegrow/lifevpn-macos/releases/latest)
+[latest release](../../README.md#скачать)
 and move **LifeVPN.app** to Applications. On first launch, right-click → Open
 (or System Settings → Privacy & Security → Open Anyway), since the app is
 signed without an Apple Developer account. Requires macOS 14+, Apple Silicon or

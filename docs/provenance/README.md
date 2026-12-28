@@ -11,3 +11,5 @@ The exported macOS, Windows, Android and Android TV source corresponds to the 3.
 - Panel upstream Windows OpenSSL Light installer MSI: excluded because the current Life panel target is Linux. Obtain a verified upstream installer separately if Windows panel packaging is required.
 
 The four tracked Windows Electron packaging inputs under `clients/windows/build/` are explicitly included; untracked and generated build output is excluded. Panel upstream install/release URLs are not canonical Life installation methods. Build instructions and notices remain component-specific; see [root licensing](../../LICENSE.md) and [third-party notices](../../THIRD_PARTY_NOTICES.md).
+
+The [documentation overlay](docs-overlay.json) describes the documentation-only refinements on main after the initial source snapshot; original per-file hashes remain in the manifest and the release source tags must target the exact initial snapshot, not the subsequent docs commit.
