@@ -21,6 +21,11 @@
       "path": "clients/android-tv/README.md",
       "sourceSnapshotSha256": "ba2ff7e6dfd7860685ca947a91fc592d79f4a4b3aa93126a357f0caf4d8c08e6",
       "docsOverlaySha256": "c7c26785c0ea92b4e56f9b257a80b18827801af18a2ca7e65e4551c00cec7643"
+    },
+    {
+      "path": "clients/android-tv/README.TV.md",
+      "sourceSnapshotSha256": "41f6df26ef430ec3d3c4497bedbbd46069e3cc31772d59dfcbb0299425f9b461",
+      "docsOverlaySha256": "8e4280c40fa9bb543de80f65d6b436a955b28b6c452cb04a598659b16e129495"
     }
   ]
 }
