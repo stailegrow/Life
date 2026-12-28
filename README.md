@@ -14,7 +14,7 @@
   <a href="https://github.com/stailegrow/Life/releases/download/android-tv-v3.4.0/LifeVPN-TV-3.4.0.apk"><img src="docs/screenshots/life/brand/download-tv.svg" width="184" alt="Скачать Life VPN TV 3.4.0 для Android TV и Google TV"></a>
 </p>
 
-<p align="center"><b>3.4.0</b> · четыре подписанных клиентских релиза · <b>3.3.0</b> · исходники панели<br>
+<p align="center"><b>3.4.0</b> · четыре подписанных клиентских релиза · <b>3.4.0</b> · панель с отдельным каналом обновлений<br>
 <sub>macOS Universal · Windows x64 · Android ARM64 · TV ARM64/ARMv7 · Xray-core 26.12.22</sub></p>
 
 <p align="center">
@@ -103,12 +103,12 @@
 
 ## Панель
 
-**Life Panel 3.3.0** — серверная часть экосистемы: управление своими VPN-узлами, клиентами и подписками, обзор трафика, состояния узлов и конфигурации Xray.
+**Life Panel 3.4.0** — серверная часть экосистемы: управление своими VPN-узлами, клиентами и подписками, обзор трафика, состояния узлов и конфигурации Xray.
 
 <a href="docs/screenshots/life/panel-dashboard-3.3.0.png"><img src="docs/screenshots/life/thumbs/panel-dashboard-3.3.0.jpg" width="100%" alt="Life Panel 3.3.0 — штатный дашборд, демонстрационные данные"></a>
 <p align="center"><sub>Дашборд Life Panel · демонстрационные метрики, не данные действующей инфраструктуры</sub></p>
 
-Панель разворачивается отдельно. Если у вас уже есть собственная подписка, устанавливать панель не требуется. [Исходники панели](panel/) доступны под GPL-3.0; публичного установщика Life Panel пока нет. Клиентский релиз 3.4.0 не изменяет панель или серверы.
+Панель разворачивается отдельно. Если у вас уже есть собственная подписка, устанавливать панель не требуется. [Исходники панели](panel/) доступны под GPL-3.0; для существующих стандартных Linux amd64 установок Life 3.3.0 предусмотрен [подписанный пакет обновления 3.4.0](https://github.com/stailegrow/Life/releases/tag/panel-v3.4.0) с резервным копированием и откатом. Публичного установщика для развёртывания новой инфраструктуры пока нет. Клиентские релизы не изменяют панель или серверы. [Инструкция](panel/LIFE-3.4-RELEASE.md).
 
 <p align="center">
 <img src="docs/screenshots/life/brand/architecture.svg" width="100%" alt="Life Panel управляет узлами; клиенты подключаются к своим VPN-узлам напрямую по подписке">
@@ -141,8 +141,8 @@
 
 ### English
 
-Life VPN brings macOS, Windows, Android phones, tablets, foldables and Android TV / Google TV together in one visual system. Use your own VPN subscription, transfer it to TV with a one-time LAN QR code, and manage your infrastructure with the separate self-hosted Life Panel. The four signed clients are at **3.4.0**; panel source is **3.3.0**.
+Life VPN brings macOS, Windows, Android phones, tablets, foldables and Android TV / Google TV together in one visual system. Use your own VPN subscription, transfer it to TV with a one-time LAN QR code, and manage your infrastructure with the separate self-hosted Life Panel. The four signed clients are at **3.4.0**; panel **3.4.0** has a verified upgrade channel for supported existing Linux systems.
 
 [Download](#скачать) · [Build &amp; release guide](BUILDING.md) · [Licenses](LICENSE.md)
 
-<p align="center"><sub>All application captures use the real 3.4.0/3.3.0 interface, default Life palette and synthetic demonstration data. Click any capture to see the full-resolution original.</sub></p>
+<p align="center"><sub>All application captures use the real 3.4.0 client / 3.3.0 panel interface, default Life palette and synthetic demonstration data. Click any capture to see the full-resolution original.</sub></p>

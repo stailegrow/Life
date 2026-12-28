@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Life Panel API",
-    "version": "3.3.0",
+    "version": "3.4.0",
     "description": "Programmatic interface to Life Panel. Authenticate either by logging in (cookie) or with a scoped API token from Settings → Security → API Token (Bearer). Token access is limited by its admin, monitor, node-sync, or node-admin scope; treat admin tokens like the panel password."
   },
   "servers": [
@@ -8212,7 +8212,7 @@
         "tags": [
           "Server"
         ],
-        "summary": "Reports the installed Life release and offline-only update policy; no upstream feed is queried.",
+        "summary": "Reports the installed Life release and separate stable Life channel on supported standard Linux installations; no upstream feed is queried.",
         "operationId": "get_panel_api_server_getPanelUpdateInfo",
         "responses": {
           "200": {
@@ -8810,10 +8810,10 @@
         "tags": [
           "Server"
         ],
-        "summary": "Life VPN does not accept web-triggered upstream updates. Install a separately verified offline release package.",
+        "summary": "Start the independently supervised, verified stable Life update for the exact selected version on this panel only. The package is verified, databases backed up, and health-checked rollback runs on failure.",
         "operationId": "post_panel_api_server_updatePanel",
         "requestBody": {
-          "required": false,
+          "required": true,
           "content": {
             "application/x-www-form-urlencoded": {
               "schema": {
@@ -8821,17 +8821,20 @@
                 "properties": {
                   "version": {
                     "type": "string",
-                    "description": "Unavailable for Life offline-only updates."
+                    "description": "Exact newer stable version selected from getPanelUpdateInfo (e.g. 3.4.1)."
                   },
                   "channel": {
                     "type": "string",
-                    "description": "Unavailable for Life offline-only updates."
+                    "description": "Unsupported; omit this field."
                   },
                   "dev": {
                     "type": "boolean",
                     "description": "Unavailable on Life."
                   }
-                }
+                },
+                "required": [
+                  "version"
+                ]
               }
             }
           }
@@ -8870,7 +8873,7 @@
         "tags": [
           "Server"
         ],
-        "summary": "Life VPN rejects the upstream channel selector; releases are installed offline.",
+        "summary": "Life VPN rejects the upstream channel selector; only the separate Life stable channel is available.",
         "operationId": "post_panel_api_server_setUpdateChannel",
         "requestBody": {
           "required": true,

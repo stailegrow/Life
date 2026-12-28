@@ -148,6 +148,9 @@
       "xrayUpdates": "Xray 更新",
       "xraySwitchClickDesk": "请谨慎选择，因为较旧版本可能与当前配置不兼容",
       "updatePanel": "更新面板",
+      "lifePanelUpdateDesc": "Life verifies the signed GitHub package, backs up the panel and databases, restarts the service, and rolls back automatically if health checks fail.",
+      "lifePanelUpdateDialogDesc": "Install Life Panel #version#? The panel and VPN will be briefly unavailable. A verified private backup is kept for rollback.",
+      "lifePanelUpdateFailedDesc": "Life update failed. Check the update status and the life-panel-update service journal. Do not run the upstream x-ui update command.",
       "panelUpdateDesc": "这将把 Life Panel 更新到最新版本并重启面板服务。",
       "currentPanelVersion": "当前面板版本",
       "latestPanelVersion": "最新面板版本",
@@ -291,21 +294,7 @@
       "fleetClients": "Clients",
       "logLines": "行数",
       "timeRange": "时间范围",
-      "corporateLastRun": {
-        "pending": "Last update: pending or in progress",
-        "success": "Last update: successful",
-        "failed": "Last update: failed"
-      },
-      "corporateUpdateTitle": "Panel version and corporate updates",
-      "corporateUpdateButton": "Update this node",
-      "corporateUpdateConfirm": "Update only this node’s panel to #version#? The standalone updater creates a backup and checks the restarted panel; if validation fails, it rolls back. Xray package and other nodes are not updated.",
-      "corporateUpdateScope": "Signed corporate Linux amd64 release. Only this panel is updated; backup and rollback are provided.",
-      "corporateUpdateStatus": {
-        "unsupported": "Local installation is not supported for web update",
-        "unavailable": "Signed corporate update feed unavailable or not verified",
-        "current": "The verified corporate version is current",
-        "available": "A verified newer corporate version is available"
-      },
+      "lifePanelUpdateUnavailable": "Signed corporate update feed unavailable or not verified",
       "corporateRemoteUpdatesDisabled": "Central updates are disabled on Life. Open the target panel to confirm its own update."
     },
     "inbounds": {

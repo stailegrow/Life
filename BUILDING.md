@@ -66,7 +66,7 @@ make build-fe
 go build -o /tmp/life-panel-test .
 ```
 
-Use the local Makefile for lint/test/build checks; test against an isolated database and loopback endpoints before any package is approved. The embedded panel version is **3.3.0**. No public Life panel installer or upgrade package is released with the client versions. Do not run upstream 3x-ui install/update scripts against an existing Life panel. Build/install changes and package publication require their own review, rollback validation and corresponding source, license/attribution obligations. The Go and web sources and upstream build scripts remain independently available under [panel licenses](panel/LICENSE).
+Use the local Makefile for lint/test/build checks; test against an isolated database and loopback endpoints before any package is approved. The embedded panel version is **3.4.0**. A separate verified `panel-vX.Y.Z` upgrade channel is provided for supported existing Life 3.3.0+ systemd / SQLite deployments (Linux amd64). A fresh public installer is not included. See [the verified Life update and rollback contract](panel/LIFE-3.4-RELEASE.md), and run `python3 scripts/test-life-panel-updater.py` before packaging. Do not run upstream 3x-ui install/update scripts against an existing Life panel. Build/install changes and package publication require their own review, rollback validation and corresponding source, license/attribution obligations. The Go and web sources and upstream build scripts remain independently available under [panel licenses](panel/LICENSE).
 
 ## Official releases: exact tags and assets
 
@@ -78,6 +78,7 @@ The canonical GitHub repository is [stailegrow/Life](https://github.com/stailegr
 | Windows | `windows-v3.4.0` | `LifeVPN-Setup-3.4.0.exe`, `LifeVPN-Setup-3.4.0.exe.sig`, `LifeVPN-3.4.0-x64.zip` |
 | Android | `android-v3.4.0` | `LifeVPN-3.4.0.apk` |
 | Android TV | `android-tv-v3.4.0` | `LifeVPN-TV-3.4.0.apk` |
+| Panel (supported upgrade, Linux amd64) | `panel-v3.4.0` | `LifePanel-3.4.0-linux-amd64.tar.gz`, `.tar.gz.sha256`, `.tar.gz.sig` |
 
 For future versions substitute the approved version consistently in tag, filenames and embedded version. Source tags identify the exact immutable source revision; do not move a tag to a docs-only later commit. Each asset must pass all applicable platform gates above. A build log, screenshot, or matching filename is not a signing check.
 

@@ -357,7 +357,7 @@ func TestGetUpdateStatus(t *testing.T) {
 func TestLifeOfflineReleaseNeverContactsUpstream(t *testing.T) {
 	s := &PanelService{}
 	info, err := s.GetUpdateInfo()
-	if err != nil || info.Channel != "manual" || info.CurrentVersion != "3.3.0" || info.UpdateAvailable || info.Supported {
+	if err != nil || info.Channel != "manual" || info.CurrentVersion != config.GetBaseVersion() || info.UpdateAvailable || info.Supported {
 		t.Fatalf("unexpected Life update info: %+v, %v", info, err)
 	}
 	if id, err := s.StartUpdate(); err == nil || id != 0 {

@@ -135,7 +135,7 @@ func (s *PanelService) RestartPanel(delay time.Duration) error {
 // otherwise it compares versions against the latest stable tag.
 func (s *PanelService) GetUpdateInfo() (*PanelUpdateInfo, error) {
 	if config.IsLifeBuild {
-		return &PanelUpdateInfo{Channel: "manual", CurrentVersion: config.GetBaseVersion(), Status: "unsupported", Reason: "Life VPN updates use separately verified offline release packages; upstream updates are unavailable."}, nil
+		return getLifeUpdateInfo()
 	}
 	if devChannelActive() {
 		return getDevUpdateInfo()
@@ -189,6 +189,9 @@ func getDevUpdateInfo() (*PanelUpdateInfo, error) {
 // setting. Returns the run ID to pass to GetUpdateStatus so the caller can
 // tell this run's result apart from a stale one.
 func (s *PanelService) StartUpdate() (int64, error) {
+	if config.IsLifeBuild {
+		return 0, fmt.Errorf("select an exact stable release through the Life updater")
+	}
 	return s.startUpdate(devChannelActive())
 }
 

@@ -50,11 +50,13 @@ export default function PanelUpdateModal({
 
   const isDev = info.channel === 'dev';
   const knownUpstream = info.channel === 'stable' || info.channel === 'dev';
-  const canUpdate = knownUpstream && info.updateAvailable;
+  const lifeStable = info.channel === 'life-stable';
+  const canUpdate =
+    (knownUpstream || (lifeStable && info.supported === true)) && info.updateAvailable;
 
   async function pollUpdateStatus(expectedRunId: string): Promise<UpdateOutcome> {
     await PromiseUtil.sleep(5000);
-    const deadline = Date.now() + 90_000;
+    const deadline = Date.now() + (lifeStable ? 900_000 : 90_000);
     while (Date.now() < deadline) {
       try {
         const msg = await HttpUtil.get<PanelUpdateStatus>(
@@ -66,6 +68,7 @@ export default function PanelUpdateModal({
         if (status?.runId === expectedRunId) {
           if (status.state === 'success') return 'success';
           if (status.state === 'failed') return 'failed';
+          if (lifeStable && status.message) onBusy({ busy: true, tip: status.message });
         }
       } catch {
         /* still restarting */
@@ -91,7 +94,11 @@ export default function PanelUpdateModal({
     const tip = info.latestVersion ? `${baseTip} (${info.latestVersion})` : baseTip;
     onClose();
     onBusy({ busy: true, tip });
-    const result = await HttpUtil.post<{ runId: string }>('/panel/api/server/updatePanel');
+    const result = lifeStable
+      ? await HttpUtil.post<{ runId: string }>('/panel/api/server/updatePanel', {
+          version: info.latestVersion,
+        })
+      : await HttpUtil.post<{ runId: string }>('/panel/api/server/updatePanel');
     if (!result?.success) {
       onBusy({ busy: false });
       return;
@@ -111,7 +118,9 @@ export default function PanelUpdateModal({
       ),
       content: t(
         outcome === 'failed'
-          ? 'pages.index.panelUpdateFailedDesc'
+          ? lifeStable
+            ? 'pages.index.lifePanelUpdateFailedDesc'
+            : 'pages.index.panelUpdateFailedDesc'
           : 'pages.index.panelUpdateUnknownDesc',
       ),
       okText: t('refresh'),
@@ -122,10 +131,9 @@ export default function PanelUpdateModal({
   function updatePanel() {
     modal.confirm({
       title: t('pages.index.panelUpdateDialog'),
-      content: t('pages.index.panelUpdateDialogDesc').replace(
-        '#version#',
-        info.latestVersion || '',
-      ),
+      content: t(
+        lifeStable ? 'pages.index.lifePanelUpdateDialogDesc' : 'pages.index.panelUpdateDialogDesc',
+      ).replace('#version#', info.latestVersion || ''),
       okText: t('confirm'),
       cancelText: t('cancel'),
       onOk: () => {
@@ -134,14 +142,23 @@ export default function PanelUpdateModal({
     });
   }
 
-  if (!knownUpstream) {
-    return <Modal open={open} title={t('pages.index.updatePanel')} onCancel={onClose} footer={null}>
-      <Alert type="info" showIcon title={t('pages.index.corporateUpdateStatus.unavailable')} description={info.reason} />
-      <div className="version-list-item">
-        <span>{t('pages.index.currentPanelVersion')}</span>
-        <Tag color="green">{formatPanelVersion(window.X_UI_CUR_VER || info.currentVersion) || '?'}</Tag>
-      </div>
-    </Modal>;
+  if (!knownUpstream && !lifeStable) {
+    return (
+      <Modal open={open} title={t('pages.index.updatePanel')} onCancel={onClose} footer={null}>
+        <Alert
+          type="info"
+          showIcon
+          title={t('pages.index.lifePanelUpdateUnavailable')}
+          description={info.reason}
+        />
+        <div className="version-list-item">
+          <span>{t('pages.index.currentPanelVersion')}</span>
+          <Tag color="green">
+            {formatPanelVersion(window.X_UI_CUR_VER || info.currentVersion) || '?'}
+          </Tag>
+        </div>
+      </Modal>
+    );
   }
 
   return (
@@ -152,24 +169,28 @@ export default function PanelUpdateModal({
           <Alert
             type="warning"
             className="mb-12"
-            title={t('pages.index.panelUpdateDesc')}
+            title={t(
+              lifeStable ? 'pages.index.lifePanelUpdateDesc' : 'pages.index.panelUpdateDesc',
+            )}
             showIcon
           />
         )}
 
-        <div className="version-list">
-          <div className="version-list-item">
-            <span>{t('pages.index.devChannel')}</span>
-            <Switch
-              aria-label={t('pages.index.devChannel')}
-              checked={!!devChannelEnable}
-              loading={channelBusy}
-              onChange={handleChannel}
-            />
+        {knownUpstream && (
+          <div className="version-list">
+            <div className="version-list-item">
+              <span>{t('pages.index.devChannel')}</span>
+              <Switch
+                aria-label={t('pages.index.devChannel')}
+                checked={!!devChannelEnable}
+                loading={channelBusy}
+                onChange={handleChannel}
+              />
+            </div>
           </div>
-        </div>
+        )}
 
-        {devChannelEnable && (
+        {knownUpstream && devChannelEnable && (
           <Alert
             type="info"
             className="mb-12"

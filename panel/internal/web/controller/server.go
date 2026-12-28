@@ -220,7 +220,13 @@ func (a *ServerController) updatePanel(c *gin.Context) {
 	devParam := c.PostForm("dev")
 	var runID int64
 	var err error
-	if devParam == "" {
+	if config.IsLifeBuild {
+		if devParam != "" || c.PostForm("channel") != "" {
+			jsonMsg(c, "invalid data", fmt.Errorf("Life uses only its own stable release channel"))
+			return
+		}
+		runID, err = a.panelService.StartLifeUpdate(c.PostForm("version"))
+	} else if devParam == "" {
 		runID, err = a.panelService.StartUpdate()
 	} else {
 		dev, perr := strconv.ParseBool(devParam)
@@ -247,7 +253,7 @@ func (a *ServerController) getUpdateStatus(c *gin.Context) {
 // setUpdateChannel toggles whether self-update tracks the rolling dev release.
 func (a *ServerController) setUpdateChannel(c *gin.Context) {
 	if config.IsLifeBuild {
-		jsonMsg(c, "", fmt.Errorf("Life VPN uses verified offline release packages"))
+		jsonMsg(c, "", fmt.Errorf("Life updates use the separate stable release channel; upstream/dev channels are unavailable"))
 		return
 	}
 	dev, err := strconv.ParseBool(c.PostForm("dev"))

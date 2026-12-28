@@ -594,7 +594,7 @@ export const sections: readonly Section[] = [
         method: 'GET',
         path: '/panel/api/server/getPanelUpdateInfo',
         summary:
-          'Reports the installed Life release and offline-only update policy; no upstream feed is queried.',
+          'Reports the installed Life release and separate stable Life channel on supported standard Linux installations; no upstream feed is queried.',
         responseSchema: 'PanelUpdateInfo',
       },
       {
@@ -703,20 +703,19 @@ export const sections: readonly Section[] = [
         method: 'POST',
         path: '/panel/api/server/updatePanel',
         summary:
-          'Life VPN does not accept web-triggered upstream updates. Install a separately verified offline release package.',
+          'Start the independently supervised, verified stable Life update for the exact selected version on this panel only. The package is verified, databases backed up, and health-checked rollback runs on failure.',
         params: [
           {
             name: 'version',
             in: 'body (form)',
             type: 'string',
-            desc: 'Unavailable for Life offline-only updates.',
-            optional: true,
+            desc: 'Exact newer stable version selected from getPanelUpdateInfo (e.g. 3.4.1).',
           },
           {
             name: 'channel',
             in: 'body (form)',
             type: 'string',
-            desc: 'Unavailable for Life offline-only updates.',
+            desc: 'Unsupported; omit this field.',
             optional: true,
           },
           {
@@ -733,7 +732,7 @@ export const sections: readonly Section[] = [
         method: 'POST',
         path: '/panel/api/server/setUpdateChannel',
         summary:
-          'Life VPN rejects the upstream channel selector; releases are installed offline.',
+          'Life VPN rejects the upstream channel selector; only the separate Life stable channel is available.',
         params: [
           {
             name: 'dev',

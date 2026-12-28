@@ -148,6 +148,9 @@
       "xrayUpdates": "Xray Updates",
       "xraySwitchClickDesk": "Choose carefully, as older versions may not be compatible with current configurations.",
       "updatePanel": "Update Panel",
+      "lifePanelUpdateDesc": "Life verifies the signed GitHub package, backs up the panel and databases, restarts the service, and rolls back automatically if health checks fail.",
+      "lifePanelUpdateDialogDesc": "Install Life Panel #version#? The panel and VPN will be briefly unavailable. A verified private backup is kept for rollback.",
+      "lifePanelUpdateFailedDesc": "Life update failed. Check the update status and the life-panel-update service journal. Do not run the upstream x-ui update command.",
       "panelUpdateDesc": "This will update Life Panel itself to the latest release and restart the panel service.",
       "currentPanelVersion": "Current panel version",
       "latestPanelVersion": "Latest panel version",
@@ -291,21 +294,7 @@
       "fleetClients": "Clients",
       "logLines": "Number of lines",
       "timeRange": "Time range",
-      "corporateLastRun": {
-        "pending": "Last update: pending or in progress",
-        "success": "Last update: successful",
-        "failed": "Last update: failed"
-      },
-      "corporateUpdateTitle": "Panel version and corporate updates",
-      "corporateUpdateButton": "Update this node",
-      "corporateUpdateConfirm": "Update only this node’s panel to #version#? The standalone updater creates a backup and checks the restarted panel; if validation fails, it rolls back. Xray package and other nodes are not updated.",
-      "corporateUpdateScope": "Signed corporate Linux amd64 release. Only this panel is updated; backup and rollback are provided.",
-      "corporateUpdateStatus": {
-        "unsupported": "Local installation is not supported for web update",
-        "unavailable": "Offline release only",
-        "current": "The verified corporate version is current",
-        "available": "A verified newer corporate version is available"
-      },
+      "lifePanelUpdateUnavailable": "Offline release only",
       "corporateRemoteUpdatesDisabled": "Central panel updates are disabled. Install verified Life VPN packages separately."
     },
     "inbounds": {

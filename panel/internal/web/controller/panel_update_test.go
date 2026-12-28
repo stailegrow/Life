@@ -150,3 +150,18 @@ func TestUpdatePanel_InvalidDevValueRejectedBeforeLaunch(t *testing.T) {
 		t.Fatalf("updatePanel error response must not carry an obj/runId: got %s", env.Obj)
 	}
 }
+
+func TestLifeUpdateAPIRejectsMissingVersionAndUpstreamChannel(t *testing.T) {
+	newHostTestDB(t)
+	engine := newPanelUpdateTestEngine()
+	for _, body := range []string{"", "version=3.3.0", "version=latest", "version=3.4.1&dev=false", "version=3.4.1&channel=upstream"} {
+		req := httptest.NewRequest(http.MethodPost, "/panel/api/server/updatePanel", strings.NewReader(body))
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		w := httptest.NewRecorder()
+		engine.ServeHTTP(w, req)
+		var env hostEnvelope
+		if err := json.Unmarshal(w.Body.Bytes(), &env); err != nil || env.Success {
+			t.Fatalf("unsafe request accepted: %q, status=%d", body, w.Code)
+		}
+	}
+}
