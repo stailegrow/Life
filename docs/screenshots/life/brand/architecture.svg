@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="Clients connect to VPN nodes; self-hosted panel manages nodes and generates subscriptions">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#15100d"/><stop offset="1" stop-color="#0b0908"/></linearGradient><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4 0 8" fill="#f97316"/></marker></defs>
+<rect width="1280" height="360" rx="26" fill="url(#bg)" stroke="#503327"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="45" y="46" fill="#f97316" font-size="15" font-weight="700" letter-spacing="3">LIFE · SELF-HOSTED</text>
+<rect x="45" y="77" width="300" height="235" rx="20" fill="#211814" stroke="#6e4128"/>
+<text x="70" y="116" fill="#f5f1ed" font-size="25" font-weight="700">Life Panel</text><text x="70" y="142" fill="#a99b91" font-size="15">Administration &amp; subscriptions</text>
+<g fill="#fff0e2" font-size="17"><text x="70" y="187">• Nodes and clients</text><text x="70" y="220">• Subscription management</text><text x="70" y="253">• Xray configuration</text></g>
+<rect x="490" y="77" width="300" height="235" rx="20" fill="#211814" stroke="#6e4128"/>
+<text x="516" y="116" fill="#f5f1ed" font-size="25" font-weight="700">VPN nodes</text><text x="516" y="142" fill="#a99b91" font-size="15">Your infrastructure · Xray-core</text>
+<g fill="none" stroke="#ff9a4d" stroke-width="2"><rect x="519" y="164" width="65" height="58" rx="9"/><rect x="608" y="164" width="65" height="58" rx="9"/><rect x="697" y="164" width="65" height="58" rx="9"/></g><g fill="#ff9a4d"><circle cx="533" cy="180" r="3"/><circle cx="622" cy="180" r="3"/><circle cx="711" cy="180" r="3"/></g>
+<text x="516" y="263" fill="#a99b91" font-size="15">Connect using your own profiles.</text>
+<rect x="935" y="77" width="300" height="235" rx="20" fill="#211814" stroke="#6e4128"/>
+<text x="960" y="116" fill="#f5f1ed" font-size="25" font-weight="700">Life clients</text><text x="960" y="142" fill="#a99b91" font-size="15">Four platform releases</text>
+<g fill="#fff0e2" font-size="17"><text x="960" y="187">• macOS &amp; Windows</text><text x="960" y="220">• Android / tablet / Fold</text><text x="960" y="253">• Android TV / Google TV</text></g>
+<path d="M365 194H470" stroke="#f97316" stroke-width="3" marker-end="url(#arrow)"/><text x="417" y="177" fill="#fbb073" font-size="12" font-weight="700" text-anchor="middle">MANAGE</text>
+<path d="M810 194H915" stroke="#f97316" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="862" y="177" fill="#fbb073" font-size="12" font-weight="700" text-anchor="middle">VPN TRAFFIC</text>
+<path d="M195 312V337H1085V312" stroke="#a36a42" stroke-width="1.7" stroke-dasharray="6 6" fill="none"/><rect x="535" y="322" width="210" height="30" rx="15" fill="#17110e"/><text x="640" y="342" text-anchor="middle" fill="#d5aa8b" font-size="13" font-weight="700">SUBSCRIPTION IMPORT</text>
+</g></svg>

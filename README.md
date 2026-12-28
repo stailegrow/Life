@@ -1,93 +1,148 @@
-<p align="center"><img src="clients/macos/Resources/AppIcon-master.png" width="72" alt=""></p>
+<p align="center">
+  <img src="docs/screenshots/life/brand/cover.png" width="100%" alt="Life VPN — One network. Every screen. Настоящие интерфейсы клиентов desktop, Android и TV в тёмно-оранжевой теме Life">
+</p>
+
 <h1 align="center">Life VPN</h1>
-<p align="center"><strong>Своя подписка на телефоне и компьютере. Своя панель для управления узлами.</strong><br>
-<sub>macOS · Windows · Android · Android TV / Google TV · Self-hosted panel</sub></p>
-<p align="center"><strong>Клиенты Life 3.4.0</strong> · Панель 3.3.0</p>
-<p align="center"><a href="#скачать">Скачать</a> · <a href="#интерфейс">Посмотреть интерфейс</a> · <a href="#телевизор">Телевизор</a> · <a href="#панель">Серверная панель</a> · <a href="#разработка">Исходники</a></p>
+<p align="center"><strong>Своя сеть. Любое устройство.</strong><br>
+Единый стиль клиентов для macOS, Windows, Android и Android TV / Google TV.<br>
+Собственная VPN-инфраструктура под управлением Life Panel.</p>
 
-## Скачать
+<p align="center">
+  <a href="https://github.com/stailegrow/Life/releases/download/macos-v3.4.0/LifeVPN-3.4.0.zip"><img src="docs/screenshots/life/brand/download-macos.svg" width="184" alt="Скачать Life VPN 3.4.0 для Mac"></a>
+  <a href="https://github.com/stailegrow/Life/releases/download/windows-v3.4.0/LifeVPN-Setup-3.4.0.exe"><img src="docs/screenshots/life/brand/download-windows.svg" width="184" alt="Скачать Life VPN 3.4.0 для Windows"></a>
+  <a href="https://github.com/stailegrow/Life/releases/download/android-v3.4.0/LifeVPN-3.4.0.apk"><img src="docs/screenshots/life/brand/download-android.svg" width="184" alt="Скачать Life VPN 3.4.0 для Android"></a>
+  <a href="https://github.com/stailegrow/Life/releases/download/android-tv-v3.4.0/LifeVPN-TV-3.4.0.apk"><img src="docs/screenshots/life/brand/download-tv.svg" width="184" alt="Скачать Life VPN TV 3.4.0 для Android TV и Google TV"></a>
+</p>
 
-| Устройство | Скачать Life 3.4.0 | Релиз и проверка |
-|:--|:--|:--|
-| **Mac** · macOS 14+ · Apple Silicon / Intel | [Скачать ZIP](https://github.com/stailegrow/Life/releases/download/macos-v3.4.0/LifeVPN-3.4.0.zip) | [Релиз](https://github.com/stailegrow/Life/releases/tag/macos-v3.4.0) · [SHA-256](https://github.com/stailegrow/Life/releases/download/macos-v3.4.0/LifeVPN-3.4.0.zip.sha256) · [Подпись](https://github.com/stailegrow/Life/releases/download/macos-v3.4.0/LifeVPN-3.4.0.zip.sig) |
-| **ПК** · Windows 10/11 · x64 | [Установщик EXE](https://github.com/stailegrow/Life/releases/download/windows-v3.4.0/LifeVPN-Setup-3.4.0.exe) · [Portable ZIP](https://github.com/stailegrow/Life/releases/download/windows-v3.4.0/LifeVPN-3.4.0-x64.zip) | [Релиз](https://github.com/stailegrow/Life/releases/tag/windows-v3.4.0) · [Подпись установщика](https://github.com/stailegrow/Life/releases/download/windows-v3.4.0/LifeVPN-Setup-3.4.0.exe.sig) |
-| **Телефон, планшет, Fold** · Android 7+ · ARM64 | [Скачать APK](https://github.com/stailegrow/Life/releases/download/android-v3.4.0/LifeVPN-3.4.0.apk) | [Релиз](https://github.com/stailegrow/Life/releases/tag/android-v3.4.0) |
-| **Телевизор** · Android TV / Google TV · ARM64 / ARMv7 | [Скачать TV APK](https://github.com/stailegrow/Life/releases/download/android-tv-v3.4.0/LifeVPN-TV-3.4.0.apk) | [Релиз](https://github.com/stailegrow/Life/releases/tag/android-tv-v3.4.0) |
+<p align="center"><b>3.4.0</b> · четыре подписанных клиентских релиза · <b>3.3.0</b> · исходники панели<br>
+<sub>macOS Universal · Windows x64 · Android ARM64 · TV ARM64/ARMv7 · Xray-core 26.12.22</sub></p>
 
-**Первое подключение.** Выберите файл для своего устройства. Добавьте собственную подписку, выберите узел и включите VPN. На телефоне QR-код подписки можно отсканировать камерой, на телевизор подписку можно передать [с телефона по QR](#телевизор). Доступ к VPN-серверам в загрузку не входит.
+<p align="center">
+  <a href="#интерфейс">Интерфейс</a> ·
+  <a href="#телевизор">TV и QR</a> ·
+  <a href="#панель">Панель</a> ·
+  <a href="#скачать">Все загрузки</a> ·
+  <a href="#разработка">Разработка</a>
+</p>
 
-**Уже пользуетесь Life?** Переходная версия 3.4.0 доступна и в прежних репозиториях macOS, Windows и Android; файлы и контрольные суммы совпадают с новым единым репозиторием. Установленные приложения могут обновиться привычным способом. Все дальнейшие версии будут размещаться здесь. [Как работает переход](docs/MIGRATION.md).
+---
 
 ## Интерфейс
 
-### На компьютере
+**Life — не один интерфейс на всех экранах, а одна дизайн-система для разных устройств.** Прозрачные карточки, объёмные контуры, фирменная живая кнопка подключения и удобное управление узлами. Везде одинаковая логика, а геометрия адаптирована к платформе.
 
-В главном окне видны выбранный узел и состояние соединения. Чтобы сменить узел, откройте быстрый поиск: <kbd>⌘</kbd> + <kbd>K</kbd> на Mac или <kbd>Ctrl</kbd> + <kbd>K</kbd> в Windows.
+### Desktop · macOS / Windows
 
 <table>
-<tr><th width="50%">macOS</th><th width="50%">Windows</th></tr>
-<tr><td><a href="docs/screenshots/macos-home-3.3.1.png"><img src="docs/screenshots/thumbs/macos-home-3.3.1.jpg" width="450" alt="Главное окно Life VPN на macOS"></a></td><td><a href="docs/screenshots/windows-home-3.3.1.png"><img src="docs/screenshots/thumbs/windows-home-3.3.1.jpg" width="450" alt="Главное окно Life VPN на Windows"></a></td></tr>
+<tr>
+  <td width="50%" align="center"><a href="docs/screenshots/life/macos-home-3.4.0.png"><img src="docs/screenshots/life/thumbs/macos-home-3.4.0.jpg" width="420" alt="Life 3.4.0 — macOS в фирменной теме Life"></a><br><b>macOS</b> · Apple Silicon / Intel</td>
+  <td width="50%" align="center"><a href="docs/screenshots/life/windows-home-3.4.0.png"><img src="docs/screenshots/life/thumbs/windows-home-3.4.0.jpg" width="420" alt="Life 3.4.0 — Windows в фирменной теме Life"></a><br><b>Windows</b> · x64</td>
+</tr>
 </table>
 
+Управляйте подключением, выбирайте сервер, смотрите задержку и статистику, задавайте правила маршрутизации. Быстрый поиск позволяет переключаться между узлами прямо из главного окна.
+
 <details>
-<summary>Настройки macOS и Windows рядом</summary>
+<summary><b>Настройки и выбор темы на desktop</b></summary>
 <br>
 <table>
-<tr><th width="50%">macOS</th><th width="50%">Windows</th></tr>
-<tr><td><a href="docs/screenshots/macos-settings-3.3.1.png"><img src="docs/screenshots/thumbs/macos-settings-3.3.1.jpg" width="450" alt="Окно настроек клиента macOS"></a></td><td><a href="docs/screenshots/windows-settings-3.3.1.png"><img src="docs/screenshots/thumbs/windows-settings-3.3.1.jpg" width="450" alt="Окно настроек клиента Windows"></a></td></tr>
+<tr>
+<td width="50%"><a href="docs/screenshots/life/macos-settings-3.4.0.png"><img src="docs/screenshots/life/thumbs/macos-settings-3.4.0.jpg" alt="Настройки macOS Life 3.4.0" width="420"></a></td>
+<td width="50%"><a href="docs/screenshots/life/windows-settings-3.4.0.png"><img src="docs/screenshots/life/thumbs/windows-settings-3.4.0.jpg" alt="Настройки Windows Life 3.4.0" width="420"></a></td>
+</tr>
 </table>
 </details>
 
-### На телефоне
-
-В Android-клиенте блок подключения можно оставить сверху или опустить под большой палец: **Настройки → Поведение → Блок подключения внизу**. Выбор сохраняется. Внизу переключаются вкладки; выбранная иконка поднимается вместе со световым контуром.
+### Mobile · Android
 
 <p align="center">
-<a href="docs/screenshots/android-home-3.3.2.png"><img src="docs/screenshots/thumbs/android-home-3.3.2.jpg" width="33%" alt="Android 3.3.2: главный экран с навигацией и выбором узла"></a>
-&nbsp;
-<a href="docs/screenshots/android-settings-3.3.2.png"><img src="docs/screenshots/thumbs/android-settings-3.3.2.jpg" width="33%" alt="Android 3.3.2: настройки и выбор темы"></a>
+  <a href="docs/screenshots/life/android-disconnected-3.4.0.png"><img src="docs/screenshots/life/thumbs/android-disconnected-3.4.0.jpg" width="30%" alt="Android — главная, отключено"></a>
+  <a href="docs/screenshots/life/android-home-3.4.0.png"><img src="docs/screenshots/life/thumbs/android-home-3.4.0.jpg" width="30%" alt="Android — активное соединение"></a>
+  <a href="docs/screenshots/life/android-settings-3.4.0.png"><img src="docs/screenshots/life/thumbs/android-settings-3.4.0.jpg" width="30%" alt="Android — настройки и темы"></a>
 </p>
+<p align="center"><sub>Главный экран · активное соединение · настройки</sub></p>
 
-### Планшеты и складные устройства
+Переключайтесь между вкладками с помощью плавной нижней навигации. Блок подключения можно разместить сверху или внизу, чтобы кнопку было удобно достать большим пальцем.
 
-**Android 3.4.0 · адаптивный интерфейс.** Снимки из согласованной UI-сборки 3.3.3. Перестраиваемый интерфейс вместо растянутой телефонной версии: широкая композиция и двухколоночное меню узлов на планшете, портретный режим и раздельные области по сгибу складного экрана. В эту сборку также включены отправка подписки на TV через одноразовый QR и переходный механизм проверки обновлений в старом и новом репозиториях. 114 локальных тестов пройдены; настоящее подключение и QR-передача на устройствах ещё проверяются.
+### Tablet &amp; Fold · больше места для работы
 
-<a href="docs/screenshots/android-3.3.3-tablet-landscape-preview.png"><img src="docs/screenshots/thumbs/android-3.3.3-tablet-landscape-preview.jpg" width="100%" alt="Life VPN Android 3.3.3: альбомный планшетный интерфейс"></a>
+<a href="docs/screenshots/life/android-tablet-landscape-3.4.0.png"><img src="docs/screenshots/life/thumbs/android-tablet-landscape-3.4.0.jpg" width="100%" alt="Life 3.4.0 на планшете в альбомной ориентации"></a>
+
+Вместо растянутой телефонной версии интерфейс перестраивается под доступную ширину, а на складном экране учитывает область сгиба.
 
 <p align="center">
-<a href="docs/screenshots/android-3.3.3-tablet-portrait-preview.png"><img src="docs/screenshots/thumbs/android-3.3.3-tablet-portrait-preview.jpg" width="38%" alt="Life VPN Android 3.3.3: портретный планшет"></a>
-&nbsp;
-<a href="docs/screenshots/android-3.3.3-book-fold-preview.png"><img src="docs/screenshots/thumbs/android-3.3.3-book-fold-preview.jpg" width="45%" alt="Life VPN Android 3.3.3: раздельная композиция на складном экране"></a>
+  <a href="docs/screenshots/life/android-tablet-portrait-3.4.0.png"><img src="docs/screenshots/life/thumbs/android-tablet-portrait-3.4.0.jpg" width="38%" alt="Life 3.4.0 — планшет в портретной ориентации"></a>
+  <a href="docs/screenshots/life/android-fold-3.4.0.png"><img src="docs/screenshots/life/thumbs/android-fold-3.4.0.jpg" width="48%" alt="Life 3.4.0 — раскрытый Fold"></a>
 </p>
+<p align="center"><sub>Портретный планшет · раскрытый Fold</sub></p>
 
-### Телевизор
+## Телевизор
 
-**Android TV / Google TV · 3.4.0 · первый официальный подписанный релиз.** Вместо растянутого экрана телефона здесь боковое меню и сетка узлов. На снимке ниже показан интерфейс предыдущего UI-предпросмотра tv.1 в Full HD; нажатие открывает оригинал 1920 × 1080.
+**Life TV — отдельный клиент, созданный для большого экрана и пульта.** Боковая навигация, крупные зоны фокуса, сетка серверов, интерфейс под HD, Full HD и 4K. Android TV и Google TV, ARM64 и ARMv7.
 
-<a href="docs/screenshots/android-tv-preview-3.3.2-tv.1.png"><img src="docs/screenshots/thumbs/android-tv-preview-3.3.2-tv.1.jpg" width="100%" alt="Интерфейс Life для Android TV: слева навигация, справа карточки узлов"></a>
+<a href="docs/screenshots/life/tv-home-3.4.0.png"><img src="docs/screenshots/life/thumbs/tv-home-3.4.0.jpg" width="100%" alt="Life TV 3.4.0 — реальный Full HD интерфейс с сеткой серверов"></a>
 
-**Передача подписки с телефона по QR.** Откройте добавление подписки на телевизоре: появится одноразовый QR-код. На телефоне в Life откройте «Узлы» → «Передать подписку на ТВ», отсканируйте код, выберите подписки и подтвердите импорт на телевизоре. Телефон и телевизор должны быть в одной частной сети (TV может быть подключён Ethernet, телефон — Wi-Fi); гостевая изоляция устройств блокирует обмен. QR на снимке демонстрационный, намеренно просрочен, не содержит действующей подписки. Снимок из UI-предпросмотра tv.2.
+### Телефон → TV за один QR-код
 
-<a href="docs/screenshots/android-tv-pairing-demo-tv.2.png"><img src="docs/screenshots/android-tv-pairing-demo-tv.2.png" width="100%" alt="Демонстрационный QR передачи подписки с телефона на телевизор"></a>
+Не нужно вводить длинную ссылку пультом и не требуется камера на телевизоре.
 
-[TV APK 3.4.0](https://github.com/stailegrow/Life/releases/download/android-tv-v3.4.0/LifeVPN-TV-3.4.0.apk) подписан издателем для ARM64/ARMv7; прошли 114 JVM-тестов. Предыдущая debug-сборка прошла 62 проверенных семантических действия в Compose; это не тест физического пульта. Реальные D-pad/IME, камера телефона, обмен Ethernet/Wi-Fi и VPN на телевизоре требуют проверки на устройстве. Если вы устанавливали раннюю debug-версию TV, перед установкой официальной версии её нужно удалить (сертификат отличается), а подписку импортировать заново.
+<table>
+<tr>
+<td width="29%" align="center" valign="top"><a href="docs/screenshots/life/android-pairing-3.4.0.png"><img src="docs/screenshots/life/thumbs/android-pairing-3.4.0.jpg" width="210" alt="Кнопка «Передать подписку на ТВ» в Android-клиенте"></a><br><b>Телефон</b></td>
+<td width="71%" align="center" valign="top"><a href="docs/screenshots/life/tv-pairing-3.4.0.png"><img src="docs/screenshots/life/thumbs/tv-pairing-3.4.0.jpg" width="600" alt="TV: экран одноразового демонстрационного QR-кода"></a><br><b>Телевизор</b></td>
+</tr>
+</table>
 
-Все снимки в этой галерее получены из интерфейсов Life на демонстрационных данных: desktop 3.3.1, телефон 3.3.2, адаптивный Android 3.3.3 и TV-предпросмотры. Релиз 3.4.0 сохраняет показанное оформление; это не новые снимки каждого установленного пакета. [Происхождение изображений и оригиналы](docs/screenshots/).
+1. На TV откройте добавление подписки, чтобы появился одноразовый QR-код.
+2. На телефоне откройте Life → «Сервера» (вторая иконка) → раздел подписок → **«Передать подписку на ТВ»**. Отсканируйте код.
+3. Выберите подписки и подтвердите импорт на телевизоре.
+
+Телефон и TV должны быть в одной локальной сети; Ethernet на TV подходит. В 3.4.0 используйте именно кнопку передачи, а не обычный сканер QR добавления сервера. QR на снимке демонстрационный и просрочен.
+
+<sub>TV 3.4.0 — официальный подписанный APK. Проверены JVM-тесты и интерфейс; передача подписки также проверена на физических Android-устройствах. Реальный телевизор, его пульт/IME и VPN-туннель требуют отдельной проверки. Если установлена ранняя debug-сборка TV, удалите её перед установкой официального APK и повторите импорт подписок.</sub>
 
 ## Панель
 
-**Life Panel 3.3.0** позволяет администратору управлять узлами, клиентами и подписками на собственной инфраструктуре. Это отдельный компонент на базе [3x-ui](https://github.com/MHSanaei/3x-ui), с Xray-core 26.12.22. Чтобы пользоваться уже выданной подпиской, устанавливать панель не нужно.
+**Life Panel 3.3.0** — серверная часть экосистемы: управление своими VPN-узлами, клиентами и подписками, обзор трафика, состояния узлов и конфигурации Xray.
 
-[Исходный код Life Panel](panel/) доступен для изучения. Публичный установщик Life Panel пока не выпущен. Клиентский релиз 3.4.0 не обновляет серверную панель или серверы. Не используйте команды установки или самообновления upstream 3x-ui для работающей Life Panel: они предназначены для другой сборки.
+<a href="docs/screenshots/life/panel-dashboard-3.3.0.png"><img src="docs/screenshots/life/thumbs/panel-dashboard-3.3.0.jpg" width="100%" alt="Life Panel 3.3.0 — штатный дашборд, демонстрационные данные"></a>
+<p align="center"><sub>Дашборд Life Panel · демонстрационные метрики, не данные действующей инфраструктуры</sub></p>
+
+Панель разворачивается отдельно. Если у вас уже есть собственная подписка, устанавливать панель не требуется. [Исходники панели](panel/) доступны под GPL-3.0; публичного установщика Life Panel пока нет. Клиентский релиз 3.4.0 не изменяет панель или серверы.
+
+<p align="center">
+<img src="docs/screenshots/life/brand/architecture.svg" width="100%" alt="Life Panel управляет узлами; клиенты подключаются к своим VPN-узлам напрямую по подписке">
+</p>
+
+## Скачать
+
+| Платформа | Файл 3.4.0 | Релиз / проверка |
+|:--|:--|:--|
+| macOS 14+ | [Universal ZIP](https://github.com/stailegrow/Life/releases/download/macos-v3.4.0/LifeVPN-3.4.0.zip) | [Релиз](https://github.com/stailegrow/Life/releases/tag/macos-v3.4.0) · [SHA-256](https://github.com/stailegrow/Life/releases/download/macos-v3.4.0/LifeVPN-3.4.0.zip.sha256) · [Подпись](https://github.com/stailegrow/Life/releases/download/macos-v3.4.0/LifeVPN-3.4.0.zip.sig) |
+| Windows 10/11 x64 | [Установщик EXE](https://github.com/stailegrow/Life/releases/download/windows-v3.4.0/LifeVPN-Setup-3.4.0.exe) · [Portable ZIP](https://github.com/stailegrow/Life/releases/download/windows-v3.4.0/LifeVPN-3.4.0-x64.zip) | [Релиз](https://github.com/stailegrow/Life/releases/tag/windows-v3.4.0) · [Подпись установщика](https://github.com/stailegrow/Life/releases/download/windows-v3.4.0/LifeVPN-Setup-3.4.0.exe.sig) |
+| Android 7+, ARM64 | [APK](https://github.com/stailegrow/Life/releases/download/android-v3.4.0/LifeVPN-3.4.0.apk) | [Релиз](https://github.com/stailegrow/Life/releases/tag/android-v3.4.0) |
+| Android TV / Google TV | [TV APK](https://github.com/stailegrow/Life/releases/download/android-tv-v3.4.0/LifeVPN-TV-3.4.0.apk) | [Релиз](https://github.com/stailegrow/Life/releases/tag/android-tv-v3.4.0) |
+
+**Первое подключение:** установите клиент для своей платформы, добавьте собственную подписку, выберите узел и включите VPN. Доступ к VPN-серверам в загрузку не входит.
+
+**Уже пользуетесь Life?** Переходная версия 3.4.0 доступна и в прежних репозиториях macOS, Windows и Android с теми же файлами и контрольными суммами. Дальнейшие выпуски выходят в едином репозитории. [Как работает переход](docs/MIGRATION.md).
 
 ## Разработка
 
-Компоненты собираются по отдельности. Выберите нужную платформу:
-
-| [macOS](clients/macos/) | [Windows](clients/windows/) | [Android](clients/android/) | [Android TV](clients/android-tv/README.TV.md) | [Панель](panel/) |
+| [macOS](clients/macos/) | [Windows](clients/windows/) | [Android](clients/android/) | [Android TV](clients/android-tv/) | [Panel](panel/) |
 |:--|:--|:--|:--|:--|
-| Swift | Electron + системный помощник | Kotlin / Compose | Kotlin / Compose · first release | Go + веб-интерфейс |
+| Swift | Electron / native helper | Kotlin / Compose | Kotlin / Compose | Go / Web |
 
-[Сборка и выпуск](BUILDING.md) · [Переход между каналами обновлений](docs/MIGRATION.md) · [Происхождение компонентов](docs/provenance/) · [Сторонние компоненты](THIRD_PARTY_NOTICES.md)
+[Сборка и выпуск](BUILDING.md) · [Каналы обновлений](docs/MIGRATION.md) · [Происхождение исходников](docs/provenance/) · [Галерея](docs/screenshots/)
 
-**Лицензии различаются.** Исходники клиентов доступны для чтения на условиях их собственных лицензий. Панель и её документация распространяются по GPL-3.0. [Условия по компонентам](LICENSE.md). Не прикладывайте к публичным отчётам ссылки на подписки, ключи или журналы с данными ваших узлов.
+Клиенты Life распространяются на условиях собственных source-available лицензий; серверная панель на базе [3x-ui](https://github.com/MHSanaei/3x-ui) — GPL-3.0. [Лицензии](LICENSE.md) · [Сторонние компоненты](THIRD_PARTY_NOTICES.md).
+
+---
+
+### English
+
+Life VPN brings macOS, Windows, Android phones, tablets, foldables and Android TV / Google TV together in one visual system. Use your own VPN subscription, transfer it to TV with a one-time LAN QR code, and manage your infrastructure with the separate self-hosted Life Panel. The four signed clients are at **3.4.0**; panel source is **3.3.0**.
+
+[Download](#скачать) · [Build &amp; release guide](BUILDING.md) · [Licenses](LICENSE.md)
+
+<p align="center"><sub>All application captures use the real 3.4.0/3.3.0 interface, default Life palette and synthetic demonstration data. Click any capture to see the full-resolution original.</sub></p>

@@ -1,146 +1,216 @@
 [
   {
-    "file": "android-home-3.3.2.png",
-    "sha256": "4259b28a8d638740c62724f831fa10b4ea0995d7d66ccef583b23c25ab3dca6a",
-    "size": 2117935,
-    "dimensions": [
-      1073,
-      2365
-    ],
-    "removed_metadata": [],
-    "pixel_stream_unchanged": true
-  },
-  {
-    "file": "android-settings-3.3.2.png",
-    "sha256": "a0ce609f4df6e0edceb73a16e95bd5bd5ed558942bc45ba531c46739d79a0056",
-    "size": 1913163,
-    "dimensions": [
-      1073,
-      2365
-    ],
-    "removed_metadata": [],
-    "pixel_stream_unchanged": true
-  },
-  {
-    "file": "android-tv-preview-3.3.2-tv.1.png",
-    "sha256": "43bd2cce7b12f00369074014bcc87cda413c5d0291b335ded7521fbcb4fc0f4f",
-    "size": 2010475,
-    "dimensions": [
-      1920,
-      1080
-    ],
-    "removed_metadata": [],
-    "pixel_stream_unchanged": true
-  },
-  {
-    "file": "macos-home-3.3.1.png",
-    "sha256": "d9574563c50dcd0a2b066d61b744c89b2e3c7d964f3ebe737d56605fe02a5556",
-    "size": 1856749,
-    "dimensions": [
-      1240,
-      1200
-    ],
-    "removed_metadata": [
-      "eXIf"
-    ],
-    "pixel_stream_unchanged": true
-  },
-  {
-    "file": "macos-settings-3.3.1.png",
-    "sha256": "0e912ca8cf7cd49880b2fe1c73819045a2ccdc93cdeccefc55ed875c67956933",
-    "size": 1910855,
-    "dimensions": [
-      1240,
-      1200
-    ],
-    "removed_metadata": [
-      "eXIf"
-    ],
-    "pixel_stream_unchanged": true
-  },
-  {
-    "file": "windows-home-3.3.1.png",
-    "sha256": "18add46aedd32122d2e70845e20dfd977c5ceeb053c6fbf464d50106dc3ce60b",
-    "size": 749820,
+    "file": "life/windows-home-3.4.0.png",
+    "source": "windows 5ce803286a1654755f0ac86f1dcc1834e275230d",
+    "theme": "Life",
+    "sha256": "9951057d828733adb4532e453b3aa1f19fed6db82df49b5c76ca8b3118040256",
+    "size": 613308,
     "dimensions": [
       1240,
       1200
     ],
     "removed_metadata": [],
-    "pixel_stream_unchanged": true
+    "pixel_stream_unchanged": true,
+    "thumbnail": "life/thumbs/windows-home-3.4.0.jpg",
+    "thumbnail_sha256": "397d0a2e6f2d12c5dd576570477d3285326c72a28f51f862e7567d6888fd0751"
   },
   {
-    "file": "windows-settings-3.3.1.png",
-    "sha256": "a5b59c3777461114c58be935c3c0751a43cc0a81b2dc372c5bf56984e7c70541",
-    "size": 738245,
+    "file": "life/windows-settings-3.4.0.png",
+    "source": "windows 5ce803286a1654755f0ac86f1dcc1834e275230d",
+    "theme": "Life",
+    "sha256": "8ab1c3a8b271df30f7363c1d9a94320aa568b00c50f86f4292a2b6c4b758da67",
+    "size": 613374,
     "dimensions": [
       1240,
       1200
     ],
     "removed_metadata": [],
-    "pixel_stream_unchanged": true
+    "pixel_stream_unchanged": true,
+    "thumbnail": "life/thumbs/windows-settings-3.4.0.jpg",
+    "thumbnail_sha256": "5b35bfca6d8d01b2d2f1da525c458374d276637b0a04eec38bca3e036d0bf969"
   },
   {
-    "file": "android-tv-pairing-demo-tv.2.png",
-    "sha256": "cffb9be547bd846db67d015517d3cbb7f99441304cb33ecf279674535d211bec",
-    "size": 146873,
+    "file": "life/tv-home-3.4.0.png",
+    "source": "TV b50131e10b77135dfc9310624e02125c1b8601fb",
+    "theme": "Life",
+    "sha256": "eed0e496daabb55b7293109813527dba996c20ed5e8e796c291824ed2385dd7f",
+    "size": 2008387,
     "dimensions": [
       1920,
       1080
     ],
     "removed_metadata": [],
     "pixel_stream_unchanged": true,
-    "provenance": "tv.2 genuine Compose QR demo, expired and synthetic; tv.4 local source currently staged"
+    "thumbnail": "life/thumbs/tv-home-3.4.0.jpg",
+    "thumbnail_sha256": "ed57c7d99db9883693a037494b54fe01020736bfc8afaa3303f6a3c6abc5fcbd"
   },
   {
-    "file": "android-3.3.3-book-fold-preview.png",
-    "sha256": "cc12a50c40a39c3a61c42bc62ae8c66c876dfaf1f4b868bc53d57a64b0c7f454",
-    "size": 4447080,
+    "file": "life/tv-pairing-3.4.0.png",
+    "source": "TV b50131e10b77135dfc9310624e02125c1b8601fb",
+    "theme": "Life",
+    "sha256": "44fbbe8791743e03fdd4a0281e9ddc914cde3a3c2427e18f4b22f6f28ded76dd",
+    "size": 156772,
     "dimensions": [
-      1980,
-      2420
+      1920,
+      1080
     ],
     "removed_metadata": [],
     "pixel_stream_unchanged": true,
-    "provenance": "exact local 3.3.3 b0a2948 genuine approved Compose UI preview; synthetic data; not public release",
-    "thumbnail": {
-      "file": "thumbs/android-3.3.3-book-fold-preview.jpg",
-      "sha256": "ae35c262e2fcc6a69a6ae93f33841b1054c3157a8de96330c26f9ff9b8b2dde1",
-      "size": 113268
-    }
+    "thumbnail": "life/thumbs/tv-pairing-3.4.0.jpg",
+    "thumbnail_sha256": "210ad41cfdb789556f7f7ee4697ba837caa88f91eaf9a35901d5690f2e036be3"
   },
   {
-    "file": "android-3.3.3-tablet-landscape-preview.png",
-    "sha256": "feb0788704e31084308a47385aa6ec3f7f1ff131cd2d8d14ad0fbb3bc9d0da79",
-    "size": 6880263,
+    "file": "life/android-home-3.4.0.png",
+    "source": "android 38397fb1d72bec0e575f5cb7c8b2d13cdb1c22d1",
+    "theme": "Life",
+    "sha256": "d9164e8b4b5cf163a4dcee5f5b2a5386532f71d31f34201539da38796a686c19",
+    "size": 2360935,
+    "dimensions": [
+      1155,
+      2640
+    ],
+    "removed_metadata": [],
+    "pixel_stream_unchanged": true,
+    "thumbnail": "life/thumbs/android-home-3.4.0.jpg",
+    "thumbnail_sha256": "05065c514496c2b7923d3d447d3925d531b5cb7b2a646d5f405cba9514eb1919"
+  },
+  {
+    "file": "life/android-disconnected-3.4.0.png",
+    "source": "android 38397fb1d72bec0e575f5cb7c8b2d13cdb1c22d1",
+    "theme": "Life",
+    "sha256": "71168bf72691f3cdb0a4d8f30c1e044e6881a68698b75dec3653b261f3b840ef",
+    "size": 2334623,
+    "dimensions": [
+      1155,
+      2640
+    ],
+    "removed_metadata": [],
+    "pixel_stream_unchanged": true,
+    "thumbnail": "life/thumbs/android-disconnected-3.4.0.jpg",
+    "thumbnail_sha256": "6b3b5b7d5d75cb64a1c639c36a2c214a2376a11900ce209985f331f959e2c1df"
+  },
+  {
+    "file": "life/android-settings-3.4.0.png",
+    "source": "android 38397fb1d72bec0e575f5cb7c8b2d13cdb1c22d1",
+    "theme": "Life",
+    "sha256": "011dba4625362865aa6875a289366b858f9042b61239abce1b35eee0213b969d",
+    "size": 2159172,
+    "dimensions": [
+      1155,
+      2640
+    ],
+    "removed_metadata": [],
+    "pixel_stream_unchanged": true,
+    "thumbnail": "life/thumbs/android-settings-3.4.0.jpg",
+    "thumbnail_sha256": "5760f3b02ea4f2d3de31be1dd3ed06e0966c04e68a7aa6b5ac52105d2a04faf8"
+  },
+  {
+    "file": "life/android-pairing-3.4.0.png",
+    "source": "android 38397fb1d72bec0e575f5cb7c8b2d13cdb1c22d1",
+    "theme": "Life",
+    "sha256": "e8ef97ead0d5b7bca83ad28c97dd85ac2ac2c307792975a32342eadd37e625ea",
+    "size": 2188942,
+    "dimensions": [
+      1155,
+      2640
+    ],
+    "removed_metadata": [],
+    "pixel_stream_unchanged": true,
+    "thumbnail": "life/thumbs/android-pairing-3.4.0.jpg",
+    "thumbnail_sha256": "d907e3944f409b268e2e8f620dcd7e965572d0e4ebe1a771e83b244dc421afa6"
+  },
+  {
+    "file": "life/android-tablet-landscape-3.4.0.png",
+    "source": "android 38397fb1d72bec0e575f5cb7c8b2d13cdb1c22d1",
+    "theme": "Life",
+    "sha256": "b1f4cb7bf24536443106cf094deaad885d7ef162efeab07fa108f74dfa0f1bd1",
+    "size": 6703588,
     "dimensions": [
       3520,
       2200
     ],
     "removed_metadata": [],
     "pixel_stream_unchanged": true,
-    "provenance": "exact local 3.3.3 b0a2948 genuine approved Compose UI preview; synthetic data; not public release",
-    "thumbnail": {
-      "file": "thumbs/android-3.3.3-tablet-landscape-preview.jpg",
-      "sha256": "f705b331b786902ef4b0edb416f0198d78a8978fd5ea61822c1c4a763bf9c577",
-      "size": 82919
-    }
+    "thumbnail": "life/thumbs/android-tablet-landscape-3.4.0.jpg",
+    "thumbnail_sha256": "badcaf46b6817d6d3ccb1433316e2815e15d00533953d1d890d07894acee3338"
   },
   {
-    "file": "android-3.3.3-tablet-portrait-preview.png",
-    "sha256": "d95f6484f039adb411f95b8919a00c862a034ef41d22087b731fff380815b685",
-    "size": 6259079,
+    "file": "life/android-tablet-portrait-3.4.0.png",
+    "source": "android 38397fb1d72bec0e575f5cb7c8b2d13cdb1c22d1",
+    "theme": "Life",
+    "sha256": "e58b53064048841ec17f9939904e308999d8e65ca4ea93c7d8c33c481ac4d483",
+    "size": 5995000,
     "dimensions": [
       2200,
       3520
     ],
     "removed_metadata": [],
     "pixel_stream_unchanged": true,
-    "provenance": "exact local 3.3.3 b0a2948 genuine approved Compose UI preview; synthetic data; not public release",
-    "thumbnail": {
-      "file": "thumbs/android-3.3.3-tablet-portrait-preview.jpg",
-      "sha256": "631d6981e9b186de286a426939fb647200111b5c037329e01eee4e394f3b9bb4",
-      "size": 81100
-    }
+    "thumbnail": "life/thumbs/android-tablet-portrait-3.4.0.jpg",
+    "thumbnail_sha256": "e088ec1b57e8a11ecbd71c4b4af19d3ebdfd07c9b1e13db54cf5182acaf9e723"
+  },
+  {
+    "file": "life/android-fold-3.4.0.png",
+    "source": "android 38397fb1d72bec0e575f5cb7c8b2d13cdb1c22d1",
+    "theme": "Life",
+    "sha256": "87e2f7d69fda2828f550baf6603e6b29d72fac48c699995287f6f9eedcc6a76f",
+    "size": 4125351,
+    "dimensions": [
+      1980,
+      2420
+    ],
+    "removed_metadata": [],
+    "pixel_stream_unchanged": true,
+    "thumbnail": "life/thumbs/android-fold-3.4.0.jpg",
+    "thumbnail_sha256": "2de1176886665af1a06c8aea557c26921caa6c8e1bd488e1a742676f35eb6f25"
+  },
+  {
+    "file": "life/panel-dashboard-3.3.0.png",
+    "source": "panel 4a30276d03c47cd39d7d6115d855d7dd78e9f9d6 production frontend with isolated synthetic loopback API",
+    "theme": "Life",
+    "sha256": "79fffc8482ad43cf2e69f68c92c6a82b2387326f621708c21718836fa9908417",
+    "size": 466406,
+    "dimensions": [
+      1600,
+      790
+    ],
+    "removed_metadata": [],
+    "pixel_stream_unchanged": true,
+    "thumbnail": "life/thumbs/panel-dashboard-3.3.0.jpg",
+    "thumbnail_sha256": "177ef7fca871a2296ad62ba8d29291a5cccb7059aaece91da097418b64608deb"
+  },
+  {
+    "file": "life/macos-home-3.4.0.png",
+    "source": "macOS 5638e140f2622ab7aef29efd83151939347f4140 official signed release; native demo window content capture",
+    "theme": "Life",
+    "sha256": "076a51e1f645d082f0ef2e6b7b3d4bc15fcc9fe8f493bdd88ba19d5a4f1a4499",
+    "size": 1666533,
+    "dimensions": [
+      1240,
+      1200
+    ],
+    "removed_metadata": [
+      "eXIf"
+    ],
+    "pixel_stream_unchanged": true,
+    "thumbnail": "life/thumbs/macos-home-3.4.0.jpg",
+    "thumbnail_sha256": "0999889768199b7fc8432b9fe00adbe55bea2c92adcb17dc223833ec9b918748"
+  },
+  {
+    "file": "life/macos-settings-3.4.0.png",
+    "source": "macOS 5638e140f2622ab7aef29efd83151939347f4140 official signed release; native demo window content capture",
+    "theme": "Life",
+    "sha256": "0ef2489e7805a787d85b5447899a7fba51c8ae337d20d4061d5b74c8fceba200",
+    "size": 1582481,
+    "dimensions": [
+      1240,
+      1200
+    ],
+    "removed_metadata": [
+      "eXIf"
+    ],
+    "pixel_stream_unchanged": true,
+    "thumbnail": "life/thumbs/macos-settings-3.4.0.jpg",
+    "thumbnail_sha256": "f536b4a806694391569af955d7ed43eea99f64dd4c399733a9d389e110dc855f"
   }
 ]
